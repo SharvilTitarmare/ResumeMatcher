@@ -1,0 +1,93 @@
+{
+  "source_csv": "C:\\Users\\sharv\\.gemini\\antigravity\\scratch\\SkillMatch\\dataset\\archive (6)\\Resume\\Resume.csv",
+  "output_csv": "C:\\Users\\sharv\\.gemini\\antigravity\\scratch\\SkillMatch\\training\\processed\\resumes_cleaned.csv",
+  "initial_rows": 2484,
+  "dropped_short_or_empty": [
+    {
+      "ID": "12632728",
+      "category": "BUSINESS-DEVELOPMENT",
+      "raw_word_count": 0
+    }
+  ],
+  "dropped_exact_duplicates": [
+    {
+      "ID": "28398216",
+      "category": "FINANCE"
+    },
+    {
+      "ID": "37473139",
+      "category": "AVIATION"
+    }
+  ],
+  "final_rows": 2481,
+  "categories_count": 24,
+  "near_duplicate_threshold": 0.95,
+  "near_duplicate_pairs_remaining": 10,
+  "near_duplicate_clusters_remaining": 8,
+  "replacement_chars_after_cleaning": 0,
+  "html_tags_after_cleaning": 0,
+  "exact_category_phrase_in_masked_text": 0,
+  "avg_clean_word_count": 780.6,
+  "median_clean_word_count": 726.0,
+  "avg_masked_word_count": 774.0,
+  "technical_term_counts_before": {
+    "C++": 64,
+    "C#": 38,
+    ".NET": 29,
+    "SQL": 178,
+    "Python": 40,
+    "Java": 67,
+    "JavaScript": 56,
+    "AWS": 22,
+    "Azure": 11,
+    "Docker": 2,
+    "HTML": 143,
+    "CSS": 65,
+    "PHP": 44,
+    "SAP": 189,
+    "Excel": 960
+  },
+  "technical_term_counts_after": {
+    "C++": 64,
+    "C#": 38,
+    ".NET": 29,
+    "SQL": 178,
+    "Python": 40,
+    "Java": 67,
+    "JavaScript": 56,
+    "AWS": 22,
+    "Azure": 11,
+    "Docker": 2,
+    "HTML": 143,
+    "CSS": 65,
+    "PHP": 44,
+    "SAP": 189,
+    "Excel": 958
+  },
+  "category_counts_after": {
+    "INFORMATION-TECHNOLOGY": 120,
+    "BUSINESS-DEVELOPMENT": 119,
+    "ADVOCATE": 118,
+    "CHEF": 118,
+    "ENGINEERING": 118,
+    "ACCOUNTANT": 118,
+    "FINANCE": 117,
+    "FITNESS": 117,
+    "SALES": 116,
+    "AVIATION": 116,
+    "BANKING": 115,
+    "HEALTHCARE": 115,
+    "CONSULTANT": 115,
+    "CONSTRUCTION": 112,
+    "PUBLIC-RELATIONS": 111,
+    "HR": 110,
+    "DESIGNER": 107,
+    "ARTS": 103,
+    "TEACHER": 102,
+    "APPAREL": 97,
+    "DIGITAL-MEDIA": 96,
+    "AGRICULTURE": 63,
+    "AUTOMOBILE": 36,
+    "BPO": 22
+  }
+}

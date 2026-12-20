@@ -1,0 +1,123 @@
+{
+  "threshold": 0.95,
+  "pairs_at_threshold": 10,
+  "cluster_count": 8,
+  "clusters": [
+    {
+      "dup_group_id": 19,
+      "size": 2,
+      "records": [
+        {
+          "ID": "13879043",
+          "category": "HR"
+        },
+        {
+          "ID": "17412079",
+          "category": "HR"
+        }
+      ]
+    },
+    {
+      "dup_group_id": 308,
+      "size": 2,
+      "records": [
+        {
+          "ID": "16186411",
+          "category": "INFORMATION-TECHNOLOGY"
+        },
+        {
+          "ID": "26746496",
+          "category": "INFORMATION-TECHNOLOGY"
+        }
+      ]
+    },
+    {
+      "dup_group_id": 699,
+      "size": 2,
+      "records": [
+        {
+          "ID": "87520378",
+          "category": "HEALTHCARE"
+        },
+        {
+          "ID": "58879993",
+          "category": "HEALTHCARE"
+        }
+      ]
+    },
+    {
+      "dup_group_id": 915,
+      "size": 2,
+      "records": [
+        {
+          "ID": "15603319",
+          "category": "AGRICULTURE"
+        },
+        {
+          "ID": "18242317",
+          "category": "AGRICULTURE"
+        }
+      ]
+    },
+    {
+      "dup_group_id": 999,
+      "size": 2,
+      "records": [
+        {
+          "ID": "19473948",
+          "category": "SALES"
+        },
+        {
+          "ID": "71772815",
+          "category": "SALES"
+        }
+      ]
+    },
+    {
+      "dup_group_id": 1354,
+      "size": 2,
+      "records": [
+        {
+          "ID": "19007667",
+          "category": "CHEF"
+        },
+        {
+          "ID": "26718039",
+          "category": "CHEF"
+        }
+      ]
+    },
+    {
+      "dup_group_id": 1551,
+      "size": 2,
+      "records": [
+        {
+          "ID": "93653247",
+          "category": "FINANCE"
+        },
+        {
+          "ID": "25101183",
+          "category": "FINANCE"
+        }
+      ]
+    },
+    {
+      "dup_group_id": 1735,
+      "size": 3,
+      "records": [
+        {
+          "ID": "64468610",
+          "category": "ENGINEERING"
+        },
+        {
+          "ID": "28078163",
+          "category": "ENGINEERING"
+        },
+        {
+          "ID": "31677347",
+          "category": "ENGINEERING"
+        }
+      ]
+    }
+  ]
+}

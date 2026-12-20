@@ -1,0 +1,1558 @@
+{
+  "ACCOUNTANT": {
+    "category": "ACCOUNTANT",
+    "mapping_type": "exact_and_isco_group",
+    "isco_prefixes": [
+      "2411",
+      "3313"
+    ],
+    "exact_occupation_match": {
+      "id": "eda0d957-3c3c-4139-b89a-a18bc9e18897",
+      "label": "accountant",
+      "isco_group": "2411"
+    },
+    "mapped_occupation_count": 16,
+    "sample_occupations": [
+      {
+        "id": "1ad59946-d13e-441e-9b36-56e1df055e21",
+        "label": "financial auditor",
+        "isco_group": "2411"
+      },
+      {
+        "id": "4e4a291d-1d38-4c5a-812a-5827d0691b11",
+        "label": "budget analyst",
+        "isco_group": "2411"
+      },
+      {
+        "id": "59c22779-4d89-4bc9-ba8b-d64bea236723",
+        "label": "tax advisor",
+        "isco_group": "2411"
+      },
+      {
+        "id": "5e5b1b61-1351-4d3b-a293-deb3661715dd",
+        "label": "financial controller",
+        "isco_group": "2411"
+      },
+      {
+        "id": "78db356f-a96a-4456-ab29-2de62e52f830",
+        "label": "public finance accountant",
+        "isco_group": "2411"
+      },
+      {
+        "id": "84871c2a-abd1-45eb-b03a-65e51a26fd84",
+        "label": "cost analyst",
+        "isco_group": "2411"
+      },
+      {
+        "id": "89330b57-6a30-40e1-b623-50f47a4b0c34",
+        "label": "grants management officer",
+        "isco_group": "2411"
+      },
+      {
+        "id": "a04eedcf-8424-475a-8dc5-f30a9da4b151",
+        "label": "financial fraud examiner",
+        "isco_group": "2411"
+      },
+      {
+        "id": "bb4ca5c1-879d-44e8-840d-24f320206bff",
+        "label": "grants administrator",
+        "isco_group": "3313"
+      },
+      {
+        "id": "bfe142b9-a049-4d41-89c4-fd2f34ac56b6",
+        "label": "accounting assistant",
+        "isco_group": "3313"
+      }
+    ],
+    "note": "Matches ESCO 'accountant' (preferredLabel) and accounting professionals/associate professionals (ISCO 2411, 3313)."
+  },
+  "ADVOCATE": {
+    "category": "ADVOCATE",
+    "mapping_type": "exact_and_isco_group",
+    "isco_prefixes": [
+      "2611",
+      "2619",
+      "3411"
+    ],
+    "exact_occupation_match": {
+      "id": "974d4eab-fbee-4c52-b16e-73bdd8c25b53",
+      "label": "lawyer",
+      "isco_group": "2611"
+    },
+    "mapped_occupation_count": 22,
+    "sample_occupations": [
+      {
+        "id": "0f63619d-63ea-4345-81f5-4673353fe8d2",
+        "label": "court clerk",
+        "isco_group": "3411"
+      },
+      {
+        "id": "246dda29-70f6-408b-b205-aa17b2ffb168",
+        "label": "election observer",
+        "isco_group": "2619"
+      },
+      {
+        "id": "31854d78-3615-43a4-aa3a-c597ecb20ceb",
+        "label": "legal consultant",
+        "isco_group": "2619"
+      },
+      {
+        "id": "403be630-8d1e-43b7-9f07-098aca5bb689",
+        "label": "mediator",
+        "isco_group": "2619"
+      },
+      {
+        "id": "5e175ee2-6b07-4f1d-8f5e-962c36ab7bb6",
+        "label": "court bailiff",
+        "isco_group": "3411"
+      },
+      {
+        "id": "666846b2-01ce-43f6-8cb7-f3be09fac4a2",
+        "label": "ombudsman",
+        "isco_group": "2619"
+      },
+      {
+        "id": "71c3a49a-e55e-42ce-bd3f-31f37d3cfab6",
+        "label": "store detective",
+        "isco_group": "3411"
+      },
+      {
+        "id": "76884a72-d8b8-4819-bd40-71d6420a9a42",
+        "label": "court jury coordinator",
+        "isco_group": "2619"
+      },
+      {
+        "id": "771a47c9-9cf4-4368-9752-2a1ea5a783d7",
+        "label": "private detective",
+        "isco_group": "3411"
+      },
+      {
+        "id": "779d13be-60b4-48f3-a339-fe483be96c7f",
+        "label": "regulatory affairs manager",
+        "isco_group": "2619"
+      }
+    ],
+    "note": "Matches ESCO altLabel 'advocate' and legal professionals (ISCO 2611, 2619, 3411)."
+  },
+  "AGRICULTURE": {
+    "category": "AGRICULTURE",
+    "mapping_type": "isco_group_cluster",
+    "isco_prefixes": [
+      "2132",
+      "3142",
+      "61"
+    ],
+    "exact_occupation_match": null,
+    "mapped_occupation_count": 38,
+    "sample_occupations": [
+      {
+        "id": "026401a9-7d56-4d7b-8052-38985ddbeafa",
+        "label": "bee breeder",
+        "isco_group": "6123"
+      },
+      {
+        "id": "0ee5a71a-3c85-48af-bf81-824d3561737a",
+        "label": "fur animals breeder",
+        "isco_group": "6129"
+      },
+      {
+        "id": "15151ba4-fbf2-4fd9-8dde-2abbc6ec362c",
+        "label": "horse breeder",
+        "isco_group": "6121"
+      },
+      {
+        "id": "1a9d99ba-4c08-4864-8f6a-1b0f2b4cf883",
+        "label": "horticulture worker",
+        "isco_group": "6113"
+      },
+      {
+        "id": "1b5ccfe7-1cc3-4f02-974c-f852d3faf57e",
+        "label": "crop production manager",
+        "isco_group": "6114"
+      },
+      {
+        "id": "1c1e86f9-6347-42d6-aa6e-c95b138bf640",
+        "label": "mixed farmer",
+        "isco_group": "6130"
+      },
+      {
+        "id": "1f8314c2-01bd-4af4-babc-04d7034591b8",
+        "label": "agricultural technician",
+        "isco_group": "3142"
+      },
+      {
+        "id": "1fc60ca6-c3ea-4aeb-bf3b-350c0c5e7f93",
+        "label": "vineyard machinery operator",
+        "isco_group": "6112"
+      },
+      {
+        "id": "2104ee38-2fd1-4647-8f60-d2200f069805",
+        "label": "vineyard supervisor",
+        "isco_group": "6112"
+      },
+      {
+        "id": "2a1190f0-14d5-4ce4-ade0-ef726a1887a0",
+        "label": "shepherd",
+        "isco_group": "6121"
+      }
+    ],
+    "note": "Broad sector bucket mapped to farming/agronomy professionals & skilled agricultural workers."
+  },
+  "APPAREL": {
+    "category": "APPAREL",
+    "mapping_type": "isco_group_cluster",
+    "isco_prefixes": [
+      "2163",
+      "753"
+    ],
+    "exact_occupation_match": null,
+    "mapped_occupation_count": 52,
+    "sample_occupations": [
+      {
+        "id": "06f89f2c-c6e9-40c5-a4a5-0e34d5fbc184",
+        "label": "footwear designer",
+        "isco_group": "2163"
+      },
+      {
+        "id": "072279cf-ed39-47e7-af23-ee6df571eb24",
+        "label": "clothing product grader",
+        "isco_group": "7532"
+      },
+      {
+        "id": "07ba3429-cccd-435b-a7d0-c02ba962bbd9",
+        "label": "bespoke footwear technician",
+        "isco_group": "7536"
+      },
+      {
+        "id": "07c2287f-3caa-4128-b7c8-59801084d931",
+        "label": "puppet designer",
+        "isco_group": "2163"
+      },
+      {
+        "id": "0a5001af-ce4b-4787-92e8-62af70089e53",
+        "label": "hand lasting operator",
+        "isco_group": "7536"
+      },
+      {
+        "id": "0f7c84c5-1c0d-4fc1-8949-07dbe8bd34ef",
+        "label": "textile designer",
+        "isco_group": "2163"
+      },
+      {
+        "id": "15419750-d6e6-4ab8-a77b-b42794f2e168",
+        "label": "orthopaedic footwear technician",
+        "isco_group": "7536"
+      },
+      {
+        "id": "18232485-5f8b-4c53-80f2-3d9f8f9d0e20",
+        "label": "wearing apparel patternmaker",
+        "isco_group": "7532"
+      },
+      {
+        "id": "196a4c75-9591-436f-9677-67252df34c22",
+        "label": "digital prototyper",
+        "isco_group": "7532"
+      },
+      {
+        "id": "1d188cae-90e9-4950-9666-3e1a9500de50",
+        "label": "leather goods hand cutting operator",
+        "isco_group": "7536"
+      }
+    ],
+    "note": "Broad sector bucket mapped to garment/fashion designers and textile/apparel trade workers."
+  },
+  "ARTS": {
+    "category": "ARTS",
+    "mapping_type": "isco_group_cluster",
+    "isco_prefixes": [
+      "265",
+      "216"
+    ],
+    "exact_occupation_match": null,
+    "mapped_occupation_count": 95,
+    "sample_occupations": [
+      {
+        "id": "00030d09-2b3a-4efd-87cc-c4ea39d27c34",
+        "label": "technical director",
+        "isco_group": "2166"
+      },
+      {
+        "id": "00ab29a3-6d4a-4df9-b46d-de31069e36e8",
+        "label": "mine surveyor",
+        "isco_group": "2165"
+      },
+      {
+        "id": "06ac0f53-431e-4bc6-acb8-2f5da041b5d3",
+        "label": "dance r\u00e9p\u00e9titeur",
+        "isco_group": "2653"
+      },
+      {
+        "id": "06f89f2c-c6e9-40c5-a4a5-0e34d5fbc184",
+        "label": "footwear designer",
+        "isco_group": "2163"
+      },
+      {
+        "id": "07b91f36-8272-493a-8e1c-5625e77efe68",
+        "label": "dancer",
+        "isco_group": "2653"
+      },
+      {
+        "id": "07c2287f-3caa-4128-b7c8-59801084d931",
+        "label": "puppet designer",
+        "isco_group": "2163"
+      },
+      {
+        "id": "080bce18-066b-4431-90ed-e07608f73fe0",
+        "label": "street artist",
+        "isco_group": "2659"
+      },
+      {
+        "id": "09a40a9a-2b60-422c-abe4-96d829bc27df",
+        "label": "art restorer",
+        "isco_group": "2651"
+      },
+      {
+        "id": "09a9a956-db70-436f-8398-d85a17f6cdfe",
+        "label": "presenter",
+        "isco_group": "2656"
+      },
+      {
+        "id": "0dce2f9b-eda5-4dc4-ba74-36eeed8c9a44",
+        "label": "audio describer",
+        "isco_group": "2656"
+      }
+    ],
+    "note": "Broad sector bucket mapped to creative/performing artists and visual/graphic designers."
+  },
+  "AUTOMOBILE": {
+    "category": "AUTOMOBILE",
+    "mapping_type": "isco_group_cluster",
+    "isco_prefixes": [
+      "7231",
+      "2144",
+      "3115"
+    ],
+    "exact_occupation_match": null,
+    "mapped_occupation_count": 58,
+    "sample_occupations": [
+      {
+        "id": "04849c5c-9236-4a75-aabb-11c6d03e459c",
+        "label": "marine engineering technician",
+        "isco_group": "3115"
+      },
+      {
+        "id": "05a55bb3-68d6-4ff0-83fd-46a68a45a598",
+        "label": "aerospace engineering technician",
+        "isco_group": "3115"
+      },
+      {
+        "id": "0ba95ace-bdf5-4ee6-92af-32e1ec9c0de6",
+        "label": "steam engineer",
+        "isco_group": "2144"
+      },
+      {
+        "id": "0ec62c2e-30c9-434e-bf36-5277a0840450",
+        "label": "refurbishing technician",
+        "isco_group": "7231"
+      },
+      {
+        "id": "0f2c04f1-9001-4a77-884f-1ea16949f6f6",
+        "label": "rolling stock engineering technician",
+        "isco_group": "3115"
+      },
+      {
+        "id": "11833a96-fc27-4b03-a53d-892ac891a2bb",
+        "label": "production engineering technician",
+        "isco_group": "3115"
+      },
+      {
+        "id": "158965f1-bd83-441c-bca8-1975b74dedc5",
+        "label": "restoration technician",
+        "isco_group": "7231"
+      },
+      {
+        "id": "16cb1f72-3d8c-4404-84ec-9c31fbd7c86c",
+        "label": "welding engineer",
+        "isco_group": "2144"
+      },
+      {
+        "id": "1c36dd08-f6a7-43f2-a889-beebedb71c25",
+        "label": "equipment engineer",
+        "isco_group": "2144"
+      },
+      {
+        "id": "1f97f6e6-0ac7-4e77-88ab-2e3801c5a223",
+        "label": "heating, ventilation, air conditioning engineer",
+        "isco_group": "2144"
+      }
+    ],
+    "note": "Broad sector bucket mapped to motor vehicle mechanics/repairers and mechanical engineering."
+  },
+  "AVIATION": {
+    "category": "AVIATION",
+    "mapping_type": "isco_group_cluster",
+    "isco_prefixes": [
+      "3153",
+      "3154",
+      "5111",
+      "7232"
+    ],
+    "exact_occupation_match": null,
+    "mapped_occupation_count": 26,
+    "sample_occupations": [
+      {
+        "id": "0ac8fe65-32e6-4c25-8345-2b87bc7b2698",
+        "label": "aircraft engine specialist",
+        "isco_group": "7232"
+      },
+      {
+        "id": "3c2da05f-eb24-41f7-8307-46c96660fee0",
+        "label": "air traffic controller",
+        "isco_group": "3154"
+      },
+      {
+        "id": "476420bb-2577-4f79-ad32-186f19c4fd02",
+        "label": "helicopter pilot",
+        "isco_group": "3153"
+      },
+      {
+        "id": "4be03a63-0423-4e50-acbf-aec405bb0741",
+        "label": "aeronautical information service officer",
+        "isco_group": "3154"
+      },
+      {
+        "id": "522c55ca-ee4a-407d-9fc6-f810c5266523",
+        "label": "airline transport pilot",
+        "isco_group": "3153"
+      },
+      {
+        "id": "523ab5a0-5e72-418d-9d61-a6126a446123",
+        "label": "commercial pilot",
+        "isco_group": "3153"
+      },
+      {
+        "id": "58ff0ec2-08ba-4b21-b765-babb6d76ca36",
+        "label": "steward/stewardess",
+        "isco_group": "5111"
+      },
+      {
+        "id": "6a2270bc-3f69-4cfd-b99b-fdc2c70d1779",
+        "label": "ship steward/ship stewardess",
+        "isco_group": "5111"
+      },
+      {
+        "id": "7d599049-d15a-4fda-afe9-b334b0614ec7",
+        "label": "aircraft gas turbine engine overhaul technician",
+        "isco_group": "7232"
+      },
+      {
+        "id": "807a1ac3-4f56-41f3-a68c-d653d558eb0a",
+        "label": "co-pilot",
+        "isco_group": "3153"
+      }
+    ],
+    "note": "Broad sector bucket mapped to pilots, air traffic controllers, cabin crew, and aircraft mechanics."
+  },
+  "BANKING": {
+    "category": "BANKING",
+    "mapping_type": "isco_group_cluster",
+    "isco_prefixes": [
+      "2412",
+      "3312",
+      "4211"
+    ],
+    "exact_occupation_match": null,
+    "mapped_occupation_count": 26,
+    "sample_occupations": [
+      {
+        "id": "075e4d25-74b3-46fb-9b6e-6b53cdb196e7",
+        "label": "credit analyst",
+        "isco_group": "3312"
+      },
+      {
+        "id": "0ecedad1-1144-45ff-83db-a3c4db393036",
+        "label": "investment manager",
+        "isco_group": "2412"
+      },
+      {
+        "id": "1a87e487-6761-4374-b6db-100ac5a9ad5a",
+        "label": "credit adviser",
+        "isco_group": "3312"
+      },
+      {
+        "id": "21de0f3b-a71a-4263-a9ba-90c5f3721b4d",
+        "label": "financial planner",
+        "isco_group": "2412"
+      },
+      {
+        "id": "244a79eb-122b-4bee-8065-b4c39efce4ff",
+        "label": "corporate investment banker",
+        "isco_group": "2412"
+      },
+      {
+        "id": "2ff9e53c-6e7f-42af-8d71-b5dd7f283089",
+        "label": "bank teller",
+        "isco_group": "4211"
+      },
+      {
+        "id": "32fafe2c-0099-4852-889e-46614ce9a9ae",
+        "label": "credit manager",
+        "isco_group": "3312"
+      },
+      {
+        "id": "38d9c76b-1a7b-4d65-879b-733ae7e9364e",
+        "label": "investment adviser",
+        "isco_group": "2412"
+      },
+      {
+        "id": "394a4bdd-7032-4d87-89a2-9d937cebdd09",
+        "label": "economic policy officer",
+        "isco_group": "2412"
+      },
+      {
+        "id": "4c715719-3c3f-4058-ba00-9b2ef34848e8",
+        "label": "investor relations manager",
+        "isco_group": "2412"
+      }
+    ],
+    "note": "Broad sector bucket mapped to financial advisers, credit/loan officers, and bank tellers."
+  },
+  "BPO": {
+    "category": "BPO",
+    "mapping_type": "isco_group_cluster",
+    "isco_prefixes": [
+      "4222",
+      "4223",
+      "5244",
+      "3343"
+    ],
+    "exact_occupation_match": null,
+    "mapped_occupation_count": 15,
+    "sample_occupations": [
+      {
+        "id": "044d78cc-f62f-4532-83a5-8e04f2889652",
+        "label": "administrative assistant",
+        "isco_group": "3343"
+      },
+      {
+        "id": "0bf68df5-e808-4c27-abf2-6f85440f2d7f",
+        "label": "telephone switchboard operator",
+        "isco_group": "4223"
+      },
+      {
+        "id": "0ededdc2-050a-4ec3-8e70-6295105fcd19",
+        "label": "call centre agent",
+        "isco_group": "5244"
+      },
+      {
+        "id": "1d6fbb43-f4c7-4839-8099-55eae5d424a5",
+        "label": "fundraising assistant",
+        "isco_group": "3343"
+      },
+      {
+        "id": "2a04a1df-a3b9-403e-a245-e7f93fdddd44",
+        "label": "executive assistant",
+        "isco_group": "3343"
+      },
+      {
+        "id": "42c769cd-4c60-4bac-94d2-29a492b82b74",
+        "label": "scopist",
+        "isco_group": "3343"
+      },
+      {
+        "id": "55b4faa3-286f-4fc8-ac67-8bbb97d08820",
+        "label": "education administrator",
+        "isco_group": "3343"
+      },
+      {
+        "id": "68450507-b4a0-40e0-895b-385fe705be10",
+        "label": "emergency medical dispatcher",
+        "isco_group": "4223"
+      },
+      {
+        "id": "8cce40c1-4479-47e7-b5fc-c976631d919f",
+        "label": "management assistant",
+        "isco_group": "3343"
+      },
+      {
+        "id": "ac60ed89-da6d-4f1a-93ee-1031789c7796",
+        "label": "court reporter",
+        "isco_group": "3343"
+      }
+    ],
+    "note": "Approximate cluster: contact center, customer support, and administrative outsourcing roles."
+  },
+  "BUSINESS-DEVELOPMENT": {
+    "category": "BUSINESS-DEVELOPMENT",
+    "mapping_type": "isco_group_cluster",
+    "isco_prefixes": [
+      "1221",
+      "2431",
+      "2432",
+      "3322"
+    ],
+    "exact_occupation_match": null,
+    "mapped_occupation_count": 47,
+    "sample_occupations": [
+      {
+        "id": "002da35b-7808-43f3-83bf-63596b8b351f",
+        "label": "hospitality revenue manager",
+        "isco_group": "2431"
+      },
+      {
+        "id": "04b52c04-0620-4558-8f89-e252de2963ff",
+        "label": "auction house manager",
+        "isco_group": "1221"
+      },
+      {
+        "id": "0ddbf393-38f1-4c22-b14c-fe775008f321",
+        "label": "chief marketing officer",
+        "isco_group": "1221"
+      },
+      {
+        "id": "13427968-250b-4967-a682-afac5cd0af4f",
+        "label": "campaign canvasser",
+        "isco_group": "2432"
+      },
+      {
+        "id": "137b1d11-c4bc-4016-89ba-45345d4c71f0",
+        "label": "online community manager",
+        "isco_group": "2432"
+      },
+      {
+        "id": "14031d4a-6e99-442f-b4fe-18262b6432b2",
+        "label": "commercial sales representative",
+        "isco_group": "3322"
+      },
+      {
+        "id": "1663e9d9-857b-4efa-9ab6-886c7fc763f6",
+        "label": "motor vehicle aftersales manager",
+        "isco_group": "1221"
+      },
+      {
+        "id": "1dd7c3cb-2d58-4dad-ae15-c9081174ab7e",
+        "label": "online sales channel manager",
+        "isco_group": "1221"
+      },
+      {
+        "id": "21af40bb-2ae3-4fc7-9b28-d2cdd8308912",
+        "label": "promotion assistant",
+        "isco_group": "2431"
+      },
+      {
+        "id": "2d3d7188-47ab-49b9-9045-e452d9db06f1",
+        "label": "commercial director",
+        "isco_group": "1221"
+      }
+    ],
+    "note": "Broad bucket mapped to sales/marketing managers and commercial/business development roles."
+  },
+  "CHEF": {
+    "category": "CHEF",
+    "mapping_type": "exact_and_isco_group",
+    "isco_prefixes": [
+      "3434",
+      "5120"
+    ],
+    "exact_occupation_match": {
+      "id": "1009be17-7efd-45f1-a033-566bf179c588",
+      "label": "chef",
+      "isco_group": "3434"
+    },
+    "mapped_occupation_count": 10,
+    "sample_occupations": [
+      {
+        "id": "01484951-15e6-4b88-a20f-1201868d36a0",
+        "label": "head chef",
+        "isco_group": "3434"
+      },
+      {
+        "id": "1009be17-7efd-45f1-a033-566bf179c588",
+        "label": "chef",
+        "isco_group": "3434"
+      },
+      {
+        "id": "11e6d39e-1295-40e7-8eea-3eb042bc7e34",
+        "label": "industrial cook",
+        "isco_group": "5120"
+      },
+      {
+        "id": "8f10ea9b-bfdf-4a4c-9fa7-b6e02daa93e5",
+        "label": "pastry chef",
+        "isco_group": "3434"
+      },
+      {
+        "id": "90f75f67-495d-49fa-ab57-2f320e251d7e",
+        "label": "cook",
+        "isco_group": "5120"
+      },
+      {
+        "id": "9ab80ce6-504f-474f-bb91-98163e9d45fd",
+        "label": "diet cook",
+        "isco_group": "5120"
+      },
+      {
+        "id": "a256838b-0843-4ad2-a2fb-4531f94e63d8",
+        "label": "private chef",
+        "isco_group": "3434"
+      },
+      {
+        "id": "b10dc548-10e1-4447-8406-5101ff170bbf",
+        "label": "head pastry chef",
+        "isco_group": "3434"
+      },
+      {
+        "id": "b9de6d8b-1cf6-4722-bf8c-d73aad03bf87",
+        "label": "fish cook",
+        "isco_group": "5120"
+      },
+      {
+        "id": "bbaa1444-2c0a-4f76-8375-d72e3ea968fd",
+        "label": "grill cook",
+        "isco_group": "5120"
+      }
+    ],
+    "note": "Matches ESCO 'chef' (preferredLabel) and cooks/culinary professionals (ISCO 3434, 5120)."
+  },
+  "CONSTRUCTION": {
+    "category": "CONSTRUCTION",
+    "mapping_type": "isco_group_cluster",
+    "isco_prefixes": [
+      "1323",
+      "2142",
+      "3123",
+      "711",
+      "712"
+    ],
+    "exact_occupation_match": null,
+    "mapped_occupation_count": 83,
+    "sample_occupations": [
+      {
+        "id": "0181835d-dd00-49e2-9fc4-e1382a65957f",
+        "label": "insulation supervisor",
+        "isco_group": "3123"
+      },
+      {
+        "id": "02447817-ea01-4d8b-b09c-8bc128e447e6",
+        "label": "tile fitter",
+        "isco_group": "7122"
+      },
+      {
+        "id": "02ff199e-38b3-45fd-b659-68846cfeeb92",
+        "label": "sprinkler fitter",
+        "isco_group": "7126"
+      },
+      {
+        "id": "046574a1-9bb3-4a80-8a7b-83dc7db1dae2",
+        "label": "bricklaying supervisor",
+        "isco_group": "3123"
+      },
+      {
+        "id": "05ebeb56-6ceb-488d-ba91-ed15088efc8e",
+        "label": "bridge construction supervisor",
+        "isco_group": "3123"
+      },
+      {
+        "id": "05f321f8-055b-407d-bf19-e0ddabda56b7",
+        "label": "bricklayer",
+        "isco_group": "7112"
+      },
+      {
+        "id": "0663d464-f139-4554-ae87-97aa6c4dad77",
+        "label": "resilient floor layer",
+        "isco_group": "7122"
+      },
+      {
+        "id": "0763c810-8ac6-4e39-867d-780a11af26e0",
+        "label": "plumbing supervisor",
+        "isco_group": "3123"
+      },
+      {
+        "id": "094b9f9b-7e89-4f34-adbb-fbaf7246f7a4",
+        "label": "water network operative",
+        "isco_group": "7126"
+      },
+      {
+        "id": "0b5e4142-90ad-48a6-8407-ed47b2664954",
+        "label": "door installer",
+        "isco_group": "7115"
+      }
+    ],
+    "note": "Broad sector bucket mapped to civil engineering, construction managers, and building trades."
+  },
+  "CONSULTANT": {
+    "category": "CONSULTANT",
+    "mapping_type": "isco_group_cluster",
+    "isco_prefixes": [
+      "2421",
+      "2413",
+      "2511"
+    ],
+    "exact_occupation_match": null,
+    "mapped_occupation_count": 29,
+    "sample_occupations": [
+      {
+        "id": "076d23f3-a689-4f1a-8b55-ae870c9aaa85",
+        "label": "securities analyst",
+        "isco_group": "2413"
+      },
+      {
+        "id": "07e60525-1aad-4099-aaf3-2c7014c92212",
+        "label": "integration engineer",
+        "isco_group": "2511"
+      },
+      {
+        "id": "10469d70-78a3-4650-9e29-d04de13c62c1",
+        "label": "embedded system designer",
+        "isco_group": "2511"
+      },
+      {
+        "id": "18d2b37a-9c31-4393-833e-bc2f7b1ce52a",
+        "label": "mergers and acquisitions analyst",
+        "isco_group": "2413"
+      },
+      {
+        "id": "1e331638-3f66-4641-9c49-56a94235f94c",
+        "label": "insurance rating analyst",
+        "isco_group": "2413"
+      },
+      {
+        "id": "207d7b18-6540-432e-8aa6-785ed434572f",
+        "label": "business intelligence manager",
+        "isco_group": "2421"
+      },
+      {
+        "id": "219d1c30-3849-4de3-b0d6-07da187b6521",
+        "label": "manufacturing cost estimator",
+        "isco_group": "2421"
+      },
+      {
+        "id": "22987b58-dbfa-4ecd-ae3f-82dd209255f6",
+        "label": "green ICT consultant",
+        "isco_group": "2511"
+      },
+      {
+        "id": "258e46f9-0075-4a2e-adae-1ff0477e0f30",
+        "label": "data scientist",
+        "isco_group": "2511"
+      },
+      {
+        "id": "276a4ff1-a67c-4677-9f20-dc85f1060e1b",
+        "label": "middle office analyst",
+        "isco_group": "2413"
+      }
+    ],
+    "note": "Broad cross-domain bucket mapped primarily to management, organization, and systems analysts/consultants."
+  },
+  "DESIGNER": {
+    "category": "DESIGNER",
+    "mapping_type": "exact_and_isco_group",
+    "isco_prefixes": [
+      "2163",
+      "2166",
+      "2161"
+    ],
+    "exact_occupation_match": {
+      "id": "cb93fd23-1f51-4495-867a-936c1967066b",
+      "label": "art director",
+      "isco_group": "2166"
+    },
+    "mapped_occupation_count": 39,
+    "sample_occupations": [
+      {
+        "id": "00030d09-2b3a-4efd-87cc-c4ea39d27c34",
+        "label": "technical director",
+        "isco_group": "2166"
+      },
+      {
+        "id": "06f89f2c-c6e9-40c5-a4a5-0e34d5fbc184",
+        "label": "footwear designer",
+        "isco_group": "2163"
+      },
+      {
+        "id": "07c2287f-3caa-4128-b7c8-59801084d931",
+        "label": "puppet designer",
+        "isco_group": "2163"
+      },
+      {
+        "id": "0f7c84c5-1c0d-4fc1-8949-07dbe8bd34ef",
+        "label": "textile designer",
+        "isco_group": "2163"
+      },
+      {
+        "id": "11830794-108c-48fe-a282-2cd7a2945344",
+        "label": "gambling, betting, and lottery games designer",
+        "isco_group": "2166"
+      },
+      {
+        "id": "1a7fb683-6544-4442-b54c-ec72ef468ff0",
+        "label": "video and motion picture director",
+        "isco_group": "2166"
+      },
+      {
+        "id": "1b949bae-882f-40ff-9fe7-3c8ede5e38b5",
+        "label": "illustrator",
+        "isco_group": "2166"
+      },
+      {
+        "id": "1d8f8111-79dd-41dc-aa2a-12f3192dde3c",
+        "label": "automotive designer",
+        "isco_group": "2163"
+      },
+      {
+        "id": "2f372afe-d513-4357-abe1-e5e0b5cf9ae5",
+        "label": "lighting director",
+        "isco_group": "2166"
+      },
+      {
+        "id": "30b25ee4-da97-4167-8592-460217f6bdcc",
+        "label": "animation director",
+        "isco_group": "2166"
+      }
+    ],
+    "note": "Matches ESCO altLabel 'designer' and product/graphic/interior/architectural design groups."
+  },
+  "DIGITAL-MEDIA": {
+    "category": "DIGITAL-MEDIA",
+    "mapping_type": "isco_group_cluster",
+    "isco_prefixes": [
+      "2166",
+      "2431",
+      "2432",
+      "2642"
+    ],
+    "exact_occupation_match": null,
+    "mapped_occupation_count": 72,
+    "sample_occupations": [
+      {
+        "id": "00030d09-2b3a-4efd-87cc-c4ea39d27c34",
+        "label": "technical director",
+        "isco_group": "2166"
+      },
+      {
+        "id": "002da35b-7808-43f3-83bf-63596b8b351f",
+        "label": "hospitality revenue manager",
+        "isco_group": "2431"
+      },
+      {
+        "id": "11830794-108c-48fe-a282-2cd7a2945344",
+        "label": "gambling, betting, and lottery games designer",
+        "isco_group": "2166"
+      },
+      {
+        "id": "13427968-250b-4967-a682-afac5cd0af4f",
+        "label": "campaign canvasser",
+        "isco_group": "2432"
+      },
+      {
+        "id": "137b1d11-c4bc-4016-89ba-45345d4c71f0",
+        "label": "online community manager",
+        "isco_group": "2432"
+      },
+      {
+        "id": "1a7fb683-6544-4442-b54c-ec72ef468ff0",
+        "label": "video and motion picture director",
+        "isco_group": "2166"
+      },
+      {
+        "id": "1b949bae-882f-40ff-9fe7-3c8ede5e38b5",
+        "label": "illustrator",
+        "isco_group": "2166"
+      },
+      {
+        "id": "21af40bb-2ae3-4fc7-9b28-d2cdd8308912",
+        "label": "promotion assistant",
+        "isco_group": "2431"
+      },
+      {
+        "id": "26ca1895-2047-4c76-a678-831c85824f61",
+        "label": "fact checker",
+        "isco_group": "2642"
+      },
+      {
+        "id": "26ce22fe-4018-4387-8e6b-c2555f5fc0ac",
+        "label": "newspaper editor",
+        "isco_group": "2642"
+      }
+    ],
+    "note": "Broad bucket mapped to multimedia/graphic designers, marketing, and digital communications roles."
+  },
+  "ENGINEERING": {
+    "category": "ENGINEERING",
+    "mapping_type": "isco_group_cluster",
+    "isco_prefixes": [
+      "214",
+      "215",
+      "311"
+    ],
+    "exact_occupation_match": null,
+    "mapped_occupation_count": 266,
+    "sample_occupations": [
+      {
+        "id": "00634fc4-802a-461b-8af0-499273756f99",
+        "label": "asphalt laboratory technician",
+        "isco_group": "3116"
+      },
+      {
+        "id": "01989dd8-36c0-43cc-a82d-2bfc409de9c4",
+        "label": "dismantling engineer",
+        "isco_group": "2149"
+      },
+      {
+        "id": "01ffb917-98dc-48c1-91ad-93c4104e791d",
+        "label": "biomedical engineer",
+        "isco_group": "2149"
+      },
+      {
+        "id": "02eb0ae6-ecdd-4602-9c8e-60ffe6dbe1e2",
+        "label": "telecommunications engineer",
+        "isco_group": "2153"
+      },
+      {
+        "id": "03b2f112-a891-461d-a8d4-effb9dcf2df6",
+        "label": "quarry engineer",
+        "isco_group": "2146"
+      },
+      {
+        "id": "04849c5c-9236-4a75-aabb-11c6d03e459c",
+        "label": "marine engineering technician",
+        "isco_group": "3115"
+      },
+      {
+        "id": "05a55bb3-68d6-4ff0-83fd-46a68a45a598",
+        "label": "aerospace engineering technician",
+        "isco_group": "3115"
+      },
+      {
+        "id": "06351e17-67c4-44bc-adf7-64b73f92c3b5",
+        "label": "metallurgical technician",
+        "isco_group": "3117"
+      },
+      {
+        "id": "0663da10-e42c-41e8-992c-07d00ac97bea",
+        "label": "textile quality technician",
+        "isco_group": "3119"
+      },
+      {
+        "id": "08f5481e-9233-4ef2-9e4b-945224879ce5",
+        "label": "commissioning technician",
+        "isco_group": "3119"
+      }
+    ],
+    "note": "Broad sector bucket mapped to engineering professionals & engineering technicians (excluding software-only 25xx)."
+  },
+  "FINANCE": {
+    "category": "FINANCE",
+    "mapping_type": "isco_group_cluster",
+    "isco_prefixes": [
+      "2411",
+      "2412",
+      "2413",
+      "3311"
+    ],
+    "exact_occupation_match": null,
+    "mapped_occupation_count": 50,
+    "sample_occupations": [
+      {
+        "id": "05a06850-d465-481e-9d68-792d4ad1da3e",
+        "label": "foreign exchange trader",
+        "isco_group": "3311"
+      },
+      {
+        "id": "076d23f3-a689-4f1a-8b55-ae870c9aaa85",
+        "label": "securities analyst",
+        "isco_group": "2413"
+      },
+      {
+        "id": "0ecedad1-1144-45ff-83db-a3c4db393036",
+        "label": "investment manager",
+        "isco_group": "2412"
+      },
+      {
+        "id": "18d2b37a-9c31-4393-833e-bc2f7b1ce52a",
+        "label": "mergers and acquisitions analyst",
+        "isco_group": "2413"
+      },
+      {
+        "id": "1ad59946-d13e-441e-9b36-56e1df055e21",
+        "label": "financial auditor",
+        "isco_group": "2411"
+      },
+      {
+        "id": "1e331638-3f66-4641-9c49-56a94235f94c",
+        "label": "insurance rating analyst",
+        "isco_group": "2413"
+      },
+      {
+        "id": "1f305576-f57c-42c7-a139-728c72393cd4",
+        "label": "energy trader",
+        "isco_group": "3311"
+      },
+      {
+        "id": "21de0f3b-a71a-4263-a9ba-90c5f3721b4d",
+        "label": "financial planner",
+        "isco_group": "2412"
+      },
+      {
+        "id": "244a79eb-122b-4bee-8065-b4c39efce4ff",
+        "label": "corporate investment banker",
+        "isco_group": "2412"
+      },
+      {
+        "id": "276a4ff1-a67c-4677-9f20-dc85f1060e1b",
+        "label": "middle office analyst",
+        "isco_group": "2413"
+      }
+    ],
+    "note": "Broad sector bucket mapped to finance managers, analysts, accountants, and securities dealers."
+  },
+  "FITNESS": {
+    "category": "FITNESS",
+    "mapping_type": "isco_group_cluster",
+    "isco_prefixes": [
+      "3422",
+      "3423"
+    ],
+    "exact_occupation_match": null,
+    "mapped_occupation_count": 28,
+    "sample_occupations": [
+      {
+        "id": "09c2b506-cefa-4ba3-b868-a9c2bc4fc6f1",
+        "label": "golf instructor",
+        "isco_group": "3422"
+      },
+      {
+        "id": "0af6fc82-8e5e-46c6-a4ca-a672ecf7704c",
+        "label": "boxing instructor",
+        "isco_group": "3422"
+      },
+      {
+        "id": "0c3672ed-450b-4fcd-a3d0-579a10004486",
+        "label": "horse riding instructor",
+        "isco_group": "3423"
+      },
+      {
+        "id": "11695786-9fb7-4895-b161-0480419107e4",
+        "label": "sports instructor",
+        "isco_group": "3422"
+      },
+      {
+        "id": "234be692-befb-41df-bdf0-e1b2f4eaf5e7",
+        "label": "activity leader",
+        "isco_group": "3423"
+      },
+      {
+        "id": "29df0797-c66d-4e54-a5e1-45b18cecf052",
+        "label": "ice-skating coach",
+        "isco_group": "3422"
+      },
+      {
+        "id": "2c027db0-d2a6-43f0-9c4a-caff27c7c54a",
+        "label": "vessel steering instructor",
+        "isco_group": "3423"
+      },
+      {
+        "id": "388155cc-7ab8-46c7-8051-aefc7b276c84",
+        "label": "sport official",
+        "isco_group": "3422"
+      },
+      {
+        "id": "394bdd9b-3ee8-43a9-b943-442ce146bb21",
+        "label": "sport therapist",
+        "isco_group": "3423"
+      },
+      {
+        "id": "3b43dafb-8c6b-4906-9fe5-bc218aacad55",
+        "label": "football coach",
+        "isco_group": "3422"
+      }
+    ],
+    "note": "Mapped to sports coaches, fitness instructors, and recreation leaders."
+  },
+  "HEALTHCARE": {
+    "category": "HEALTHCARE",
+    "mapping_type": "isco_group_cluster",
+    "isco_prefixes": [
+      "22",
+      "32"
+    ],
+    "exact_occupation_match": null,
+    "mapped_occupation_count": 108,
+    "sample_occupations": [
+      {
+        "id": "0044c991-c26f-4261-a213-4bd1c0564a4c",
+        "label": "medical laboratory assistant",
+        "isco_group": "3212"
+      },
+      {
+        "id": "006cc1f9-2841-41c3-991a-dc3f2f3bd533",
+        "label": "physiotherapist",
+        "isco_group": "2264"
+      },
+      {
+        "id": "00ab5610-e715-428f-99f6-b1e5e469dbcd",
+        "label": "food safety specialist",
+        "isco_group": "2263"
+      },
+      {
+        "id": "08984bec-31d8-4bb0-aa2f-d557761ff029",
+        "label": "specialised veterinarian",
+        "isco_group": "2250"
+      },
+      {
+        "id": "0abed785-00f8-4692-9f5f-f2b56efdb829",
+        "label": "animal massage therapist",
+        "isco_group": "3255"
+      },
+      {
+        "id": "0b2d3242-22a3-4de5-bd29-efd39cdf2c31",
+        "label": "animal therapist",
+        "isco_group": "3255"
+      },
+      {
+        "id": "0b5dfc02-b825-4445-811d-d39ed442657e",
+        "label": "paramedic in emergency responses",
+        "isco_group": "3258"
+      },
+      {
+        "id": "0c041d1e-1841-4acb-b0a1-2c387a61bf65",
+        "label": "doctors' surgery assistant",
+        "isco_group": "3256"
+      },
+      {
+        "id": "0f845e64-de8b-431e-9fe3-1bccf8e1c5b9",
+        "label": "pharmaceutical quality specialist",
+        "isco_group": "2262"
+      },
+      {
+        "id": "1084e2d6-b153-4090-8065-c9231f71d4f0",
+        "label": "optical technician",
+        "isco_group": "3254"
+      }
+    ],
+    "note": "Broad sector bucket mapped to health professionals and health associate professionals."
+  },
+  "HR": {
+    "category": "HR",
+    "mapping_type": "isco_group_cluster",
+    "isco_prefixes": [
+      "1212",
+      "2423",
+      "4416"
+    ],
+    "exact_occupation_match": null,
+    "mapped_occupation_count": 10,
+    "sample_occupations": [
+      {
+        "id": "068370e0-9c27-4814-87d0-44fbb3140815",
+        "label": "recruitment consultant",
+        "isco_group": "2423"
+      },
+      {
+        "id": "070e94a8-a933-4557-9b95-fefe7f4f1763",
+        "label": "public employment service manager",
+        "isco_group": "2423"
+      },
+      {
+        "id": "20b9f370-6b56-4679-8c06-c23b866a5bd0",
+        "label": "labour relations officer",
+        "isco_group": "2423"
+      },
+      {
+        "id": "5d0cc30d-068a-424c-8463-f42872a7149e",
+        "label": "career guidance advisor",
+        "isco_group": "2423"
+      },
+      {
+        "id": "6d03eaef-1ce5-4a1e-bb41-0908e1af1b65",
+        "label": "occupational analyst",
+        "isco_group": "2423"
+      },
+      {
+        "id": "949ab84f-5d76-4139-a568-45691b7ebc53",
+        "label": "equality and inclusion manager",
+        "isco_group": "1212"
+      },
+      {
+        "id": "d3e32e5e-7f24-48e3-b939-e4f800eb62fb",
+        "label": "human resources officer",
+        "isco_group": "2423"
+      },
+      {
+        "id": "d8ed1703-9c03-4ea0-83cc-b6169bc54ffd",
+        "label": "human resources assistant",
+        "isco_group": "4416"
+      },
+      {
+        "id": "e4112a88-973f-4c7a-97f5-2241e6b6833f",
+        "label": "employment and vocational integration consultant",
+        "isco_group": "2423"
+      },
+      {
+        "id": "f605bcd2-90b6-45a0-a558-d05016d68a77",
+        "label": "human resources manager",
+        "isco_group": "1212"
+      }
+    ],
+    "note": "Mapped to human resource managers, HR/recruitment specialists, and personnel clerks."
+  },
+  "INFORMATION-TECHNOLOGY": {
+    "category": "INFORMATION-TECHNOLOGY",
+    "mapping_type": "isco_group_cluster",
+    "isco_prefixes": [
+      "25",
+      "35",
+      "1330"
+    ],
+    "exact_occupation_match": null,
+    "mapped_occupation_count": 98,
+    "sample_occupations": [
+      {
+        "id": "0464b062-cea6-4164-b10d-956c61956ae7",
+        "label": "ICT security administrator",
+        "isco_group": "2529"
+      },
+      {
+        "id": "04ba4d6c-957d-417f-bf63-5b9e015a9f86",
+        "label": "software analyst",
+        "isco_group": "2512"
+      },
+      {
+        "id": "061f56c6-36eb-4aa7-b5ef-98b7a569da1c",
+        "label": "video operator",
+        "isco_group": "3521"
+      },
+      {
+        "id": "07e60525-1aad-4099-aaf3-2c7014c92212",
+        "label": "integration engineer",
+        "isco_group": "2511"
+      },
+      {
+        "id": "092fdeeb-a76f-4ed2-b248-90fd6eaaffef",
+        "label": "search engine optimisation expert",
+        "isco_group": "2513"
+      },
+      {
+        "id": "0ab5c12c-c1c1-4772-8345-aa287d0e391d",
+        "label": "ICT test analyst",
+        "isco_group": "2519"
+      },
+      {
+        "id": "0c448a27-10ec-43ba-b880-d9938bade424",
+        "label": "digital forensics expert",
+        "isco_group": "2529"
+      },
+      {
+        "id": "0ce5a9f4-e00a-4bbe-b255-3c63407167a4",
+        "label": "ICT security consultant",
+        "isco_group": "2529"
+      },
+      {
+        "id": "0da2ee5c-b480-498f-97a8-a292a0f4c54c",
+        "label": "sound operator",
+        "isco_group": "3521"
+      },
+      {
+        "id": "102e75c8-3b47-4964-9b47-30a980aed25c",
+        "label": "ICT disaster recovery analyst",
+        "isco_group": "2519"
+      }
+    ],
+    "note": "Mapped to ICT managers, software/systems/network professionals (ISCO 25xx), and ICT technicians (ISCO 35xx)."
+  },
+  "PUBLIC-RELATIONS": {
+    "category": "PUBLIC-RELATIONS",
+    "mapping_type": "isco_group_cluster",
+    "isco_prefixes": [
+      "2432",
+      "1222"
+    ],
+    "exact_occupation_match": null,
+    "mapped_occupation_count": 14,
+    "sample_occupations": [
+      {
+        "id": "13427968-250b-4967-a682-afac5cd0af4f",
+        "label": "campaign canvasser",
+        "isco_group": "2432"
+      },
+      {
+        "id": "137b1d11-c4bc-4016-89ba-45345d4c71f0",
+        "label": "online community manager",
+        "isco_group": "2432"
+      },
+      {
+        "id": "3e213d52-e7a0-4980-99d9-23da1f717f50",
+        "label": "political campaign officer",
+        "isco_group": "2432"
+      },
+      {
+        "id": "4ebf2dae-c326-4627-befe-fbc91410f432",
+        "label": "advertising manager",
+        "isco_group": "1222"
+      },
+      {
+        "id": "6cc19251-763b-4de1-b4f7-526c9ff732d2",
+        "label": "public relations manager",
+        "isco_group": "1222"
+      },
+      {
+        "id": "82fe0140-7069-47f9-a7d4-d63a611cb5bd",
+        "label": "election agent",
+        "isco_group": "2432"
+      },
+      {
+        "id": "903dc1bf-2da8-477d-83b2-687d360cf1da",
+        "label": "intercultural communication consultant",
+        "isco_group": "2432"
+      },
+      {
+        "id": "98358049-fbcd-479e-a644-e92bde5af2e0",
+        "label": "activism officer",
+        "isco_group": "2432"
+      },
+      {
+        "id": "9e285322-2cfa-430f-9b66-41be57d698e2",
+        "label": "public affairs consultant",
+        "isco_group": "2432"
+      },
+      {
+        "id": "b89ba3a8-f03a-46b8-ac54-c87d7204aad0",
+        "label": "spokesperson",
+        "isco_group": "2432"
+      }
+    ],
+    "note": "Mapped to public relations professionals and advertising/PR managers."
+  },
+  "SALES": {
+    "category": "SALES",
+    "mapping_type": "isco_group_cluster",
+    "isco_prefixes": [
+      "2433",
+      "2434",
+      "3322",
+      "522",
+      "524"
+    ],
+    "exact_occupation_match": null,
+    "mapped_occupation_count": 89,
+    "sample_occupations": [
+      {
+        "id": "009d29de-5872-43be-8d9b-abd27f8c99f1",
+        "label": "rental service representative in machinery, equipment and tangible goods",
+        "isco_group": "5249"
+      },
+      {
+        "id": "03b9d7c4-9590-4e0d-97a7-470254e165d4",
+        "label": "hardware and paint specialised seller",
+        "isco_group": "5223"
+      },
+      {
+        "id": "056f1849-7ff8-4d6f-9b8a-176a610bba44",
+        "label": "promotions demonstrator",
+        "isco_group": "5242"
+      },
+      {
+        "id": "062d666b-8b5f-4ff2-9047-113831eb3e9f",
+        "label": "fish and seafood specialised seller",
+        "isco_group": "5223"
+      },
+      {
+        "id": "099a901f-91a7-4d26-af2e-f385247dcf20",
+        "label": "motor vehicles parts advisor",
+        "isco_group": "5223"
+      },
+      {
+        "id": "0b15375e-dfdd-4047-9efb-096e0aaee7d2",
+        "label": "shop assistant",
+        "isco_group": "5223"
+      },
+      {
+        "id": "0d9eed6b-4908-4112-bf37-ae08e2f0f326",
+        "label": "ammunition specialised seller",
+        "isco_group": "5223"
+      },
+      {
+        "id": "0ededdc2-050a-4ec3-8e70-6295105fcd19",
+        "label": "call centre agent",
+        "isco_group": "5244"
+      },
+      {
+        "id": "11103139-4555-4696-b331-1ee581ff9a38",
+        "label": "sporting accessories specialised seller",
+        "isco_group": "5223"
+      },
+      {
+        "id": "114e1eff-215e-47df-8e10-45a5b72f8197",
+        "label": "renewable energy consultant",
+        "isco_group": "2433"
+      }
+    ],
+    "note": "Broad bucket mapped to technical/ICT sales, commercial representatives, and retail sales workers."
+  },
+  "TEACHER": {
+    "category": "TEACHER",
+    "mapping_type": "exact_and_isco_group",
+    "isco_prefixes": [
+      "231",
+      "232",
+      "233",
+      "234",
+      "235"
+    ],
+    "exact_occupation_match": null,
+    "mapped_occupation_count": 128,
+    "sample_occupations": [
+      {
+        "id": "00747307-6341-4266-a061-25416f7c6a96",
+        "label": "performing arts theatre instructor",
+        "isco_group": "2310"
+      },
+      {
+        "id": "02f1ae71-f89c-47b7-af2c-50d7ab1d9b8a",
+        "label": "adult literacy teacher",
+        "isco_group": "2352"
+      },
+      {
+        "id": "034cad59-e666-4770-a7ef-a337257f8072",
+        "label": "special educational needs teacher secondary school",
+        "isco_group": "2352"
+      },
+      {
+        "id": "03d79393-7b30-4159-945b-01963eddd302",
+        "label": "primary school teacher",
+        "isco_group": "2341"
+      },
+      {
+        "id": "0599d0e7-398f-464b-97bb-427686f27d50",
+        "label": "maritime instructor",
+        "isco_group": "2320"
+      },
+      {
+        "id": "0959cd1d-f6c8-4362-939a-ad7d5f75d659",
+        "label": "economics lecturer",
+        "isco_group": "2310"
+      },
+      {
+        "id": "0bf5d25a-2b4d-43b5-b053-beeb210fa43a",
+        "label": "medicine lecturer",
+        "isco_group": "2310"
+      },
+      {
+        "id": "0d595b87-a1fc-410c-abbe-88b92cb0d334",
+        "label": "ICT teacher secondary school",
+        "isco_group": "2330"
+      },
+      {
+        "id": "1044dedc-81d1-48b6-96b3-ced5393b2de1",
+        "label": "teacher of talented and gifted students",
+        "isco_group": "2352"
+      },
+      {
+        "id": "1092dd4c-b96b-4b3f-87fe-4a9e8d1937fb",
+        "label": "university teaching assistant",
+        "isco_group": "2310"
+      }
+    ],
+    "note": "Matches ESCO altLabel 'teacher' and teaching professionals across education levels (ISCO 23xx)."
+  }
+}

@@ -1,0 +1,853 @@
+{
+  "dataset_dir": "C:\\Users\\sharv\\.gemini\\antigravity\\scratch\\SkillMatch\\dataset",
+  "file_count": 13,
+  "files": {
+    "broaderRelationsOccPillar_en.csv": {
+      "rows": 3551,
+      "columns": 4,
+      "size_bytes": 502407,
+      "duplicate_rows": 0,
+      "total_null_cells": 0,
+      "column_details": {
+        "conceptType": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 2
+        },
+        "conceptUri": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 3551
+        },
+        "broaderType": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 2
+        },
+        "broaderUri": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 876
+        }
+      }
+    },
+    "broaderRelationsSkillPillar_en.csv": {
+      "rows": 20856,
+      "columns": 4,
+      "size_bytes": 3341956,
+      "duplicate_rows": 0,
+      "total_null_cells": 0,
+      "column_details": {
+        "conceptType": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 2
+        },
+        "conceptUri": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 14153
+        },
+        "broaderType": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 2
+        },
+        "broaderUri": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 2860
+        }
+      }
+    },
+    "conceptSchemes_en.csv": {
+      "rows": 15,
+      "columns": 6,
+      "size_bytes": 731475,
+      "duplicate_rows": 0,
+      "total_null_cells": 24,
+      "column_details": {
+        "conceptType": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 1
+        },
+        "conceptSchemeUri": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 15
+        },
+        "preferredLabel": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 15
+        },
+        "title": {
+          "dtype": "object",
+          "null_count": 12,
+          "null_pct": 80.0,
+          "unique_count": 3
+        },
+        "description": {
+          "dtype": "object",
+          "null_count": 12,
+          "null_pct": 80.0,
+          "unique_count": 3
+        },
+        "hasTopConcept": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 15
+        }
+      }
+    },
+    "ictSkillsCollection_en.csv": {
+      "rows": 21,
+      "columns": 9,
+      "size_bytes": 13367,
+      "duplicate_rows": 0,
+      "total_null_cells": 15,
+      "column_details": {
+        "conceptType": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 1
+        },
+        "conceptUri": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 21
+        },
+        "skillType": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 2
+        },
+        "reuseLevel": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 1
+        },
+        "preferredLabel": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 21
+        },
+        "altLabels": {
+          "dtype": "object",
+          "null_count": 15,
+          "null_pct": 71.43,
+          "unique_count": 6
+        },
+        "description": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 21
+        },
+        "broaderConceptUri": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 19
+        },
+        "broaderConceptPT": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 19
+        }
+      }
+    },
+    "ISCOGroups_en.csv": {
+      "rows": 619,
+      "columns": 7,
+      "size_bytes": 965984,
+      "duplicate_rows": 0,
+      "total_null_cells": 619,
+      "column_details": {
+        "conceptType": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 1
+        },
+        "conceptUri": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 619
+        },
+        "code": {
+          "dtype": "int64",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 613
+        },
+        "preferredLabel": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 582
+        },
+        "altLabels": {
+          "dtype": "float64",
+          "null_count": 619,
+          "null_pct": 100.0,
+          "unique_count": 0
+        },
+        "inScheme": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 2
+        },
+        "description": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 619
+        }
+      }
+    },
+    "languageSkillsCollection_en.csv": {
+      "rows": 345,
+      "columns": 9,
+      "size_bytes": 135334,
+      "duplicate_rows": 0,
+      "total_null_cells": 53,
+      "column_details": {
+        "conceptType": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 1
+        },
+        "conceptUri": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 345
+        },
+        "skillType": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 2
+        },
+        "reuseLevel": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 1
+        },
+        "preferredLabel": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 345
+        },
+        "altLabels": {
+          "dtype": "object",
+          "null_count": 53,
+          "null_pct": 15.36,
+          "unique_count": 292
+        },
+        "description": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 345
+        },
+        "broaderConceptUri": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 71
+        },
+        "broaderConceptPT": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 71
+        }
+      }
+    },
+    "occupations_en.csv": {
+      "rows": 2942,
+      "columns": 14,
+      "size_bytes": 2753417,
+      "duplicate_rows": 0,
+      "total_null_cells": 8576,
+      "column_details": {
+        "conceptType": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 1
+        },
+        "conceptUri": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 2942
+        },
+        "iscoGroup": {
+          "dtype": "int64",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 426
+        },
+        "preferredLabel": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 2942
+        },
+        "altLabels": {
+          "dtype": "object",
+          "null_count": 39,
+          "null_pct": 1.33,
+          "unique_count": 2903
+        },
+        "hiddenLabels": {
+          "dtype": "object",
+          "null_count": 2938,
+          "null_pct": 99.86,
+          "unique_count": 4
+        },
+        "status": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 1
+        },
+        "modifiedDate": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 2797
+        },
+        "regulatedProfessionNote": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 2
+        },
+        "scopeNote": {
+          "dtype": "object",
+          "null_count": 2663,
+          "null_pct": 90.52,
+          "unique_count": 247
+        },
+        "definition": {
+          "dtype": "object",
+          "null_count": 2936,
+          "null_pct": 99.8,
+          "unique_count": 6
+        },
+        "inScheme": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 2
+        },
+        "description": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 2942
+        },
+        "code": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 2942
+        }
+      }
+    },
+    "occupationSkillRelations_en.csv": {
+      "rows": 114393,
+      "columns": 4,
+      "size_bytes": 19522076,
+      "duplicate_rows": 0,
+      "total_null_cells": 0,
+      "column_details": {
+        "occupationUri": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 2942
+        },
+        "relationType": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 2
+        },
+        "skillType": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 2
+        },
+        "skillUri": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 12572
+        }
+      }
+    },
+    "skillGroups_en.csv": {
+      "rows": 673,
+      "columns": 11,
+      "size_bytes": 319164,
+      "duplicate_rows": 0,
+      "total_null_cells": 3271,
+      "column_details": {
+        "conceptType": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 1
+        },
+        "conceptUri": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 673
+        },
+        "preferredLabel": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 525
+        },
+        "altLabels": {
+          "dtype": "object",
+          "null_count": 576,
+          "null_pct": 85.59,
+          "unique_count": 55
+        },
+        "hiddenLabels": {
+          "dtype": "float64",
+          "null_count": 673,
+          "null_pct": 100.0,
+          "unique_count": 0
+        },
+        "status": {
+          "dtype": "float64",
+          "null_count": 673,
+          "null_pct": 100.0,
+          "unique_count": 0
+        },
+        "modifiedDate": {
+          "dtype": "object",
+          "null_count": 656,
+          "null_pct": 97.47,
+          "unique_count": 14
+        },
+        "scopeNote": {
+          "dtype": "object",
+          "null_count": 323,
+          "null_pct": 47.99,
+          "unique_count": 289
+        },
+        "inScheme": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 14
+        },
+        "description": {
+          "dtype": "object",
+          "null_count": 133,
+          "null_pct": 19.76,
+          "unique_count": 430
+        },
+        "code": {
+          "dtype": "object",
+          "null_count": 237,
+          "null_pct": 35.22,
+          "unique_count": 436
+        }
+      }
+    },
+    "skills_en.csv": {
+      "rows": 13485,
+      "columns": 13,
+      "size_bytes": 8755855,
+      "duplicate_rows": 0,
+      "total_null_cells": 40681,
+      "column_details": {
+        "conceptType": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 1
+        },
+        "conceptUri": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 13485
+        },
+        "skillType": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 3
+        },
+        "reuseLevel": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 4
+        },
+        "preferredLabel": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 13485
+        },
+        "altLabels": {
+          "dtype": "object",
+          "null_count": 502,
+          "null_pct": 3.72,
+          "unique_count": 12983
+        },
+        "hiddenLabels": {
+          "dtype": "object",
+          "null_count": 13452,
+          "null_pct": 99.76,
+          "unique_count": 33
+        },
+        "status": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 1
+        },
+        "modifiedDate": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 12888
+        },
+        "scopeNote": {
+          "dtype": "object",
+          "null_count": 13245,
+          "null_pct": 98.22,
+          "unique_count": 230
+        },
+        "definition": {
+          "dtype": "object",
+          "null_count": 13482,
+          "null_pct": 99.98,
+          "unique_count": 3
+        },
+        "inScheme": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 28
+        },
+        "description": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 13482
+        }
+      }
+    },
+    "skillsHierarchy_en.csv": {
+      "rows": 656,
+      "columns": 14,
+      "size_bytes": 323689,
+      "duplicate_rows": 0,
+      "total_null_cells": 1661,
+      "column_details": {
+        "Level 0 URI": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 4
+        },
+        "Level 0 preferred term": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 4
+        },
+        "Level 1 URI": {
+          "dtype": "object",
+          "null_count": 4,
+          "null_pct": 0.61,
+          "unique_count": 24
+        },
+        "Level 1 preferred term": {
+          "dtype": "object",
+          "null_count": 4,
+          "null_pct": 0.61,
+          "unique_count": 24
+        },
+        "Level 2 URI": {
+          "dtype": "object",
+          "null_count": 28,
+          "null_pct": 4.27,
+          "unique_count": 153
+        },
+        "Level 2 preferred term": {
+          "dtype": "object",
+          "null_count": 28,
+          "null_pct": 4.27,
+          "unique_count": 153
+        },
+        "Level 3 URI": {
+          "dtype": "object",
+          "null_count": 181,
+          "null_pct": 27.59,
+          "unique_count": 475
+        },
+        "Level 3 preferred term": {
+          "dtype": "object",
+          "null_count": 181,
+          "null_pct": 27.59,
+          "unique_count": 475
+        },
+        "Description": {
+          "dtype": "object",
+          "null_count": 132,
+          "null_pct": 20.12,
+          "unique_count": 418
+        },
+        "Scope note": {
+          "dtype": "object",
+          "null_count": 312,
+          "null_pct": 47.56,
+          "unique_count": 283
+        },
+        "Level 0 code": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 4
+        },
+        "Level 1 code": {
+          "dtype": "object",
+          "null_count": 224,
+          "null_pct": 34.15,
+          "unique_count": 12
+        },
+        "Level 2 code": {
+          "dtype": "object",
+          "null_count": 236,
+          "null_pct": 35.98,
+          "unique_count": 95
+        },
+        "Level 3 code": {
+          "dtype": "object",
+          "null_count": 331,
+          "null_pct": 50.46,
+          "unique_count": 325
+        }
+      }
+    },
+    "skillSkillRelations_en.csv": {
+      "rows": 5971,
+      "columns": 5,
+      "size_bytes": 1052634,
+      "duplicate_rows": 0,
+      "total_null_cells": 0,
+      "column_details": {
+        "originalSkillUri": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 3824
+        },
+        "originalSkillType": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 2
+        },
+        "relationType": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 2
+        },
+        "relatedSkillType": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 2
+        },
+        "relatedSkillUri": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 1992
+        }
+      }
+    },
+    "transversalSkillsCollection_en.csv": {
+      "rows": 107,
+      "columns": 9,
+      "size_bytes": 70416,
+      "duplicate_rows": 0,
+      "total_null_cells": 19,
+      "column_details": {
+        "conceptType": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 1
+        },
+        "conceptUri": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 107
+        },
+        "skillType": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 2
+        },
+        "reuseLevel": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 2
+        },
+        "preferredLabel": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 107
+        },
+        "altLabels": {
+          "dtype": "object",
+          "null_count": 19,
+          "null_pct": 17.76,
+          "unique_count": 88
+        },
+        "description": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 107
+        },
+        "broaderConceptUri": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 89
+        },
+        "broaderConceptPT": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "unique_count": 89
+        }
+      }
+    }
+  },
+  "key_insights": {
+    "occupations_count": 2942,
+    "unique_isco_groups_in_occupations": 426,
+    "isco_major_group_counts": {
+      "0": 21,
+      "1": 327,
+      "2": 804,
+      "3": 647,
+      "4": 88,
+      "5": 204,
+      "6": 45,
+      "7": 385,
+      "8": 347,
+      "9": 74
+    },
+    "skills_count": 13485,
+    "skill_type_distribution": {
+      "skill/competence": 10582,
+      "knowledge": 2902,
+      "skill/competence knowledge": 1
+    },
+    "reuse_level_distribution": {
+      "sector-specific": 6412,
+      "cross-sector": 3643,
+      "occupation-specific": 2977,
+      "transversal": 453
+    },
+    "occupation_skill_relations_count": 114393,
+    "relation_type_distribution": {
+      "essential": 60192,
+      "optional": 54201
+    },
+    "unique_occupations_in_relations": 2942,
+    "unique_skills_in_relations": 12572,
+    "osr_skill_type_distribution": {
+      "skill/competence": 83856,
+      "knowledge": 30537
+    },
+    "skill_skill_relations_count": 5971,
+    "ssr_relation_type_distribution": {
+      "optional": 5770,
+      "essential": 201
+    },
+    "isco_major_group_names": {
+      "0": "Armed forces occupations",
+      "1": "Managers",
+      "2": "Professionals",
+      "3": "Technicians and associate professionals",
+      "4": "Clerical support workers",
+      "5": "Service and sales workers",
+      "6": "Skilled agricultural, forestry and fishery workers",
+      "7": "Craft and related trades workers",
+      "8": "Plant and machine operators and assemblers",
+      "9": "Elementary occupations"
+    },
+    "ict_skills_count": 21,
+    "language_skills_count": 345,
+    "transversal_skills_count": 107,
+    "it_professional_occupations_isco_25": 63,
+    "it_technician_occupations_isco_35": 24,
+    "sample_it_occupations": [
+      "ICT security administrator",
+      "software analyst",
+      "integration engineer",
+      "search engine optimisation expert",
+      "ICT test analyst",
+      "digital forensics expert",
+      "ICT security consultant",
+      "ICT disaster recovery analyst",
+      "embedded system designer",
+      "software tester",
+      "data warehouse designer",
+      "green ICT consultant"
+    ],
+    "skills_with_alt_labels": 12983
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "rows_analyzed": 2481,
+  "categories": 24,
+  "imbalance_ratio": 5.45,
+  "mean_per_category": 103.38,
+  "std_per_category": 26.0,
+  "word_count_stats": {
+    "min": 93,
+    "p5": 282.0,
+    "median": 726.0,
+    "mean": 780.6,
+    "p95": 1354.0,
+    "max": 5160
+  },
+  "shortest_median_categories": {
+    "SALES": 666.0,
+    "FITNESS": 685.0,
+    "TEACHER": 686.5
+  },
+  "longest_median_categories": {
+    "CONSULTANT": 800.0,
+    "INFORMATION-TECHNOLOGY": 811.5,
+    "BPO": 849.0
+  },
+  "vocab_size_cleaned": 44434,
+  "catalog_skills_avg": 2.78,
+  "catalog_skills_zero_count": 212,
+  "top_10_unigrams": [
+    [
+      "management",
+      12110
+    ],
+    [
+      "sales",
+      8218
+    ],
+    [
+      "customer",
+      7793
+    ],
+    [
+      "business",
+      7769
+    ],
+    [
+      "skills",
+      7701
+    ],
+    [
+      "new",
+      6359
+    ],
+    [
+      "service",
+      6046
+    ],
+    [
+      "team",
+      5918
+    ],
+    [
+      "development",
+      5717
+    ],
+    [
+      "experience",
+      5617
+    ]
+  ],
+  "top_10_bigrams": [
+    [
+      "customer service",
+      2996
+    ],
+    [
+      "project management",
+      1190
+    ],
+    [
+      "microsoft office",
+      1144
+    ],
+    [
+      "high school",
+      1066
+    ],
+    [
+      "business development",
+      912
+    ],
+    [
+      "communication skills",
+      839
+    ],
+    [
+      "human resources",
+      813
+    ],
+    [
+      "public relations",
+      780
+    ],
+    [
+      "social media",
+      760
+    ],
+    [
+      "bachelor science",
+      719
+    ]
+  ],
+  "top_10_catalog_skills": [
+    {
+      "skill": "Communication",
+      "resumes": 1295
+    },
+    {
+      "skill": "Leadership",
+      "resumes": 1110
+    },
+    {
+      "skill": "Excel",
+      "resumes": 929
+    },
+    {
+      "skill": "Teamwork",
+      "resumes": 708
+    },
+    {
+      "skill": "Problem Solving",
+      "resumes": 508
+    },
+    {
+      "skill": "Time Management",
+      "resumes": 377
+    },
+    {
+      "skill": "SQL",
+      "resumes": 178
+    },
+    {
+      "skill": "Critical Thinking",
+      "resumes": 171
+    },
+    {
+      "skill": "Statistics",
+      "resumes": 166
+    },
+    {
+      "skill": "HTML",
+      "resumes": 157
+    }
+  ],
+  "charts_generated": [
+    "eda_category_distribution.png",
+    "eda_resume_length_distribution.png",
+    "eda_length_by_category.png",
+    "eda_top_skills_and_terms.png",
+    "eda_top_unigrams_bigrams.png",
+    "eda_category_leakage_impact.png"
+  ]
+}

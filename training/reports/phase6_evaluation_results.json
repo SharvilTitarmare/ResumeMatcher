@@ -1,0 +1,449 @@
+{
+  "model_task": "resume_category_classification",
+  "scope_note": "Predicts one of 24 broad job categories from resume text. This is NOT a supervised resume-to-job-description matching model.",
+  "trained_at_utc": "2026-12-20T07:50:21.628630+00:00",
+  "dataset": {
+    "source": "Kaggle Resume Dataset (Resume.csv)",
+    "cleaned_rows": 2481,
+    "train_rows": 1984,
+    "test_rows": 497,
+    "categories": [
+      "ACCOUNTANT",
+      "ADVOCATE",
+      "AGRICULTURE",
+      "APPAREL",
+      "ARTS",
+      "AUTOMOBILE",
+      "AVIATION",
+      "BANKING",
+      "BPO",
+      "BUSINESS-DEVELOPMENT",
+      "CHEF",
+      "CONSTRUCTION",
+      "CONSULTANT",
+      "DESIGNER",
+      "DIGITAL-MEDIA",
+      "ENGINEERING",
+      "FINANCE",
+      "FITNESS",
+      "HEALTHCARE",
+      "HR",
+      "INFORMATION-TECHNOLOGY",
+      "PUBLIC-RELATIONS",
+      "SALES",
+      "TEACHER"
+    ],
+    "split_strategy": "StratifiedGroupKFold(n_splits=5), fold 0, grouped by dup_group_id (zero group overlap)"
+  },
+  "primary_model": {
+    "filename": "resume_classifier.pkl",
+    "algorithm": "TF-IDF + LinearSVC (Calibrated)",
+    "text_mode": "clean_text_full",
+    "metrics": {
+      "accuracy": 0.7062,
+      "macro_precision": 0.6735,
+      "macro_recall": 0.6604,
+      "macro_f1": 0.6557,
+      "weighted_f1": 0.695,
+      "train_eval_seconds": 5.09
+    }
+  },
+  "masked_model": {
+    "filename": "resume_classifier_masked.pkl",
+    "algorithm": "TF-IDF + LinearSVC (Calibrated)",
+    "text_mode": "clean_text_masked",
+    "metrics": {
+      "accuracy": 0.6318,
+      "macro_precision": 0.5886,
+      "macro_recall": 0.59,
+      "macro_f1": 0.5808,
+      "weighted_f1": 0.6173,
+      "train_eval_seconds": 5.11
+    }
+  },
+  "all_models_full": {
+    "TF-IDF + Logistic Regression": {
+      "accuracy": 0.672,
+      "macro_precision": 0.6264,
+      "macro_recall": 0.6249,
+      "macro_f1": 0.6135,
+      "weighted_f1": 0.6551,
+      "train_eval_seconds": 8.44
+    },
+    "TF-IDF + LinearSVC (Calibrated)": {
+      "accuracy": 0.7062,
+      "macro_precision": 0.6735,
+      "macro_recall": 0.6604,
+      "macro_f1": 0.6557,
+      "weighted_f1": 0.695,
+      "train_eval_seconds": 5.09
+    },
+    "TF-IDF + ComplementNB": {
+      "accuracy": 0.6016,
+      "macro_precision": 0.5966,
+      "macro_recall": 0.5563,
+      "macro_f1": 0.5237,
+      "weighted_f1": 0.5599,
+      "train_eval_seconds": 3.79
+    },
+    "Embeddings (paraphrase-MiniLM-L6-v2) + LR": {
+      "accuracy": 0.7042,
+      "macro_precision": 0.6576,
+      "macro_recall": 0.6657,
+      "macro_f1": 0.6576,
+      "weighted_f1": 0.6957,
+      "train_eval_seconds": 0.21
+    }
+  },
+  "all_models_masked": {
+    "TF-IDF + Logistic Regression": {
+      "accuracy": 0.6157,
+      "macro_precision": 0.5745,
+      "macro_recall": 0.5748,
+      "macro_f1": 0.5658,
+      "weighted_f1": 0.6018,
+      "train_eval_seconds": 6.23
+    },
+    "TF-IDF + LinearSVC (Calibrated)": {
+      "accuracy": 0.6318,
+      "macro_precision": 0.5886,
+      "macro_recall": 0.59,
+      "macro_f1": 0.5808,
+      "weighted_f1": 0.6173,
+      "train_eval_seconds": 5.11
+    },
+    "TF-IDF + ComplementNB": {
+      "accuracy": 0.5614,
+      "macro_precision": 0.5522,
+      "macro_recall": 0.5194,
+      "macro_f1": 0.4854,
+      "weighted_f1": 0.5179,
+      "train_eval_seconds": 4.02
+    },
+    "Embeddings (paraphrase-MiniLM-L6-v2) + LR": {
+      "accuracy": 0.4829,
+      "macro_precision": 0.4609,
+      "macro_recall": 0.4636,
+      "macro_f1": 0.4543,
+      "weighted_f1": 0.4743,
+      "train_eval_seconds": 0.21
+    }
+  },
+  "embedding_model_tested": "sentence-transformers/paraphrase-MiniLM-L6-v2",
+  "best_full_per_category": {
+    "ACCOUNTANT": {
+      "precision": 0.84,
+      "recall": 0.875,
+      "f1-score": 0.8571,
+      "support": 24.0
+    },
+    "ADVOCATE": {
+      "precision": 0.75,
+      "recall": 0.625,
+      "f1-score": 0.6818,
+      "support": 24.0
+    },
+    "AGRICULTURE": {
+      "precision": 0.625,
+      "recall": 0.4167,
+      "f1-score": 0.5,
+      "support": 12.0
+    },
+    "APPAREL": {
+      "precision": 0.5714,
+      "recall": 0.4211,
+      "f1-score": 0.4848,
+      "support": 19.0
+    },
+    "ARTS": {
+      "precision": 0.6364,
+      "recall": 0.3333,
+      "f1-score": 0.4375,
+      "support": 21.0
+    },
+    "AUTOMOBILE": {
+      "precision": 0.6667,
+      "recall": 0.25,
+      "f1-score": 0.3636,
+      "support": 8.0
+    },
+    "AVIATION": {
+      "precision": 0.8696,
+      "recall": 0.8333,
+      "f1-score": 0.8511,
+      "support": 24.0
+    },
+    "BANKING": {
+      "precision": 0.6129,
+      "recall": 0.8261,
+      "f1-score": 0.7037,
+      "support": 23.0
+    },
+    "BPO": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 4.0
+    },
+    "BUSINESS-DEVELOPMENT": {
+      "precision": 0.8261,
+      "recall": 0.7917,
+      "f1-score": 0.8085,
+      "support": 24.0
+    },
+    "CHEF": {
+      "precision": 0.7826,
+      "recall": 0.7826,
+      "f1-score": 0.7826,
+      "support": 23.0
+    },
+    "CONSTRUCTION": {
+      "precision": 0.7917,
+      "recall": 0.8261,
+      "f1-score": 0.8085,
+      "support": 23.0
+    },
+    "CONSULTANT": {
+      "precision": 0.4211,
+      "recall": 0.3478,
+      "f1-score": 0.381,
+      "support": 23.0
+    },
+    "DESIGNER": {
+      "precision": 0.7308,
+      "recall": 0.8636,
+      "f1-score": 0.7917,
+      "support": 22.0
+    },
+    "DIGITAL-MEDIA": {
+      "precision": 0.75,
+      "recall": 0.6316,
+      "f1-score": 0.6857,
+      "support": 19.0
+    },
+    "ENGINEERING": {
+      "precision": 0.6774,
+      "recall": 0.875,
+      "f1-score": 0.7636,
+      "support": 24.0
+    },
+    "FINANCE": {
+      "precision": 0.7778,
+      "recall": 0.6087,
+      "f1-score": 0.6829,
+      "support": 23.0
+    },
+    "FITNESS": {
+      "precision": 0.7308,
+      "recall": 0.8261,
+      "f1-score": 0.7755,
+      "support": 23.0
+    },
+    "HEALTHCARE": {
+      "precision": 0.5667,
+      "recall": 0.7391,
+      "f1-score": 0.6415,
+      "support": 23.0
+    },
+    "HR": {
+      "precision": 0.8261,
+      "recall": 0.8636,
+      "f1-score": 0.8444,
+      "support": 22.0
+    },
+    "INFORMATION-TECHNOLOGY": {
+      "precision": 0.8077,
+      "recall": 0.875,
+      "f1-score": 0.84,
+      "support": 24.0
+    },
+    "PUBLIC-RELATIONS": {
+      "precision": 0.6897,
+      "recall": 0.9091,
+      "f1-score": 0.7843,
+      "support": 22.0
+    },
+    "SALES": {
+      "precision": 0.44,
+      "recall": 0.4783,
+      "f1-score": 0.4583,
+      "support": 23.0
+    },
+    "TEACHER": {
+      "precision": 0.7727,
+      "recall": 0.85,
+      "f1-score": 0.8095,
+      "support": 20.0
+    },
+    "macro avg": {
+      "precision": 0.6735,
+      "recall": 0.6604,
+      "f1-score": 0.6557,
+      "support": 497.0
+    },
+    "weighted avg": {
+      "precision": 0.7012,
+      "recall": 0.7062,
+      "f1-score": 0.695,
+      "support": 497.0
+    }
+  },
+  "best_masked_per_category": {
+    "ACCOUNTANT": {
+      "precision": 0.88,
+      "recall": 0.9167,
+      "f1-score": 0.898,
+      "support": 24.0
+    },
+    "ADVOCATE": {
+      "precision": 0.5625,
+      "recall": 0.375,
+      "f1-score": 0.45,
+      "support": 24.0
+    },
+    "AGRICULTURE": {
+      "precision": 0.375,
+      "recall": 0.25,
+      "f1-score": 0.3,
+      "support": 12.0
+    },
+    "APPAREL": {
+      "precision": 0.5333,
+      "recall": 0.4211,
+      "f1-score": 0.4706,
+      "support": 19.0
+    },
+    "ARTS": {
+      "precision": 0.5455,
+      "recall": 0.2857,
+      "f1-score": 0.375,
+      "support": 21.0
+    },
+    "AUTOMOBILE": {
+      "precision": 0.5,
+      "recall": 0.25,
+      "f1-score": 0.3333,
+      "support": 8.0
+    },
+    "AVIATION": {
+      "precision": 0.7391,
+      "recall": 0.7083,
+      "f1-score": 0.7234,
+      "support": 24.0
+    },
+    "BANKING": {
+      "precision": 0.5294,
+      "recall": 0.7826,
+      "f1-score": 0.6316,
+      "support": 23.0
+    },
+    "BPO": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 4.0
+    },
+    "BUSINESS-DEVELOPMENT": {
+      "precision": 0.5556,
+      "recall": 0.625,
+      "f1-score": 0.5882,
+      "support": 24.0
+    },
+    "CHEF": {
+      "precision": 0.7826,
+      "recall": 0.7826,
+      "f1-score": 0.7826,
+      "support": 23.0
+    },
+    "CONSTRUCTION": {
+      "precision": 0.6667,
+      "recall": 0.6957,
+      "f1-score": 0.6809,
+      "support": 23.0
+    },
+    "CONSULTANT": {
+      "precision": 0.2667,
+      "recall": 0.1739,
+      "f1-score": 0.2105,
+      "support": 23.0
+    },
+    "DESIGNER": {
+      "precision": 0.7083,
+      "recall": 0.7727,
+      "f1-score": 0.7391,
+      "support": 22.0
+    },
+    "DIGITAL-MEDIA": {
+      "precision": 0.5625,
+      "recall": 0.4737,
+      "f1-score": 0.5143,
+      "support": 19.0
+    },
+    "ENGINEERING": {
+      "precision": 0.5926,
+      "recall": 0.6667,
+      "f1-score": 0.6275,
+      "support": 24.0
+    },
+    "FINANCE": {
+      "precision": 0.85,
+      "recall": 0.7391,
+      "f1-score": 0.7907,
+      "support": 23.0
+    },
+    "FITNESS": {
+      "precision": 0.7037,
+      "recall": 0.8261,
+      "f1-score": 0.76,
+      "support": 23.0
+    },
+    "HEALTHCARE": {
+      "precision": 0.5185,
+      "recall": 0.6087,
+      "f1-score": 0.56,
+      "support": 23.0
+    },
+    "HR": {
+      "precision": 0.7692,
+      "recall": 0.9091,
+      "f1-score": 0.8333,
+      "support": 22.0
+    },
+    "INFORMATION-TECHNOLOGY": {
+      "precision": 0.5484,
+      "recall": 0.7083,
+      "f1-score": 0.6182,
+      "support": 24.0
+    },
+    "PUBLIC-RELATIONS": {
+      "precision": 0.6429,
+      "recall": 0.8182,
+      "f1-score": 0.72,
+      "support": 22.0
+    },
+    "SALES": {
+      "precision": 0.5217,
+      "recall": 0.5217,
+      "f1-score": 0.5217,
+      "support": 23.0
+    },
+    "TEACHER": {
+      "precision": 0.7727,
+      "recall": 0.85,
+      "f1-score": 0.8095,
+      "support": 20.0
+    },
+    "macro avg": {
+      "precision": 0.5886,
+      "recall": 0.59,
+      "f1-score": 0.5808,
+      "support": 497.0
+    },
+    "weighted avg": {
+      "precision": 0.6182,
+      "recall": 0.6318,
+      "f1-score": 0.6173,
+      "support": 497.0
+    }
+  }
+}

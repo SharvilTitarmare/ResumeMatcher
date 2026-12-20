@@ -1,0 +1,121 @@
+import React, { useState } from 'react';
+import {
+  Alert,
+  Box,
+  Button,
+  Card,
+  Container,
+  Link,
+  Stack,
+  TextField,
+  Typography,
+} from '@mui/material';
+import { Sparkles } from 'lucide-react';
+import { useForm } from 'react-hook-form';
+import { Link as RouterLink, useLocation, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import { useToast } from '../context/ToastContext';
+import { extractErrorMessage } from '../services/api';
+
+export default function LoginPage() {
+  const { login } = useAuth();
+  const { showToast } = useToast();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm();
+
+  const onSubmit = async (values) => {
+    setError('');
+    setSubmitting(true);
+    try {
+      await login(values.email, values.password);
+      showToast('Welcome back to SkillMatch!', 'success');
+      const target = location.state?.from?.pathname || '/dashboard';
+      navigate(target, { replace: true });
+    } catch (err) {
+      setError(extractErrorMessage(err, 'Invalid email or password.'));
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <Box className="sm-hero-bg" sx={{ minHeight: '100vh', display: 'flex', alignItems: 'center', py: 6 }}>
+      <Container maxWidth="xs">
+        <Stack alignItems="center" spacing={1} sx={{ mb: 3, cursor: 'pointer' }} onClick={() => navigate('/')}>
+          <Box
+            sx={{
+              width: 44,
+              height: 44,
+              borderRadius: 3,
+              background: 'linear-gradient(135deg, #4338CA 0%, #7C3AED 100%)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: '#fff',
+            }}
+          >
+            <Sparkles size={22} />
+          </Box>
+          <Typography variant="h5" fontWeight={800}>
+            Sign in to Skill<span style={{ color: '#6D28D9' }}>Match</span>
+          </Typography>
+          <Typography variant="body2" color="text.secondary">
+            Continue analyzing resumes and tracking your career growth
+          </Typography>
+        </Stack>
+
+        <Card sx={{ p: 3.5 }}>
+          {error && <Alert severity="error" sx={{ mb: 2.5 }}>{error}</Alert>}
+          <Box component="form" onSubmit={handleSubmit(onSubmit)} noValidate>
+            <Stack spacing={2.25}>
+              <TextField
+                label="Email Address"
+                type="email"
+                fullWidth
+                autoComplete="email"
+                error={Boolean(errors.email)}
+                helperText={errors.email?.message}
+                {...register('email', {
+                  required: 'Email is required.',
+                  pattern: { value: /^\S+@\S+\.\S+$/, message: 'Enter a valid email address.' },
+                })}
+              />
+              <TextField
+                label="Password"
+                type="password"
+                fullWidth
+                autoComplete="current-password"
+                error={Boolean(errors.password)}
+                helperText={errors.password?.message}
+                {...register('password', { required: 'Password is required.' })}
+              />
+              <Box sx={{ textAlign: 'right', mt: -1 }}>
+                <Link component={RouterLink} to="/forgot-password" variant="body2" fontWeight={500}>
+                  Forgot password?
+                </Link>
+              </Box>
+              <Button type="submit" variant="contained" size="large" fullWidth disabled={submitting}>
+                {submitting ? 'Signing in...' : 'Sign In'}
+              </Button>
+            </Stack>
+          </Box>
+
+          <Typography variant="body2" color="text.secondary" textAlign="center" sx={{ mt: 3 }}>
+            Don&apos;t have an account?{' '}
+            <Link component={RouterLink} to="/register" fontWeight={600}>
+              Create account
+            </Link>
+          </Typography>
+        </Card>
+      </Container>
+    </Box>
+  );
+}

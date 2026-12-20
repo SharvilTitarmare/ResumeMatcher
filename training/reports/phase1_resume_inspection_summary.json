@@ -1,0 +1,1016 @@
+{
+  "files_found": {
+    "csv_count": 14,
+    "zip_files": [
+      "archive (6).zip"
+    ],
+    "top_level_csvs": [
+      "broaderRelationsOccPillar_en.csv",
+      "broaderRelationsSkillPillar_en.csv",
+      "conceptSchemes_en.csv",
+      "ictSkillsCollection_en.csv",
+      "ISCOGroups_en.csv",
+      "languageSkillsCollection_en.csv",
+      "occupations_en.csv",
+      "occupationSkillRelations_en.csv",
+      "skillGroups_en.csv",
+      "skills_en.csv",
+      "skillsHierarchy_en.csv",
+      "skillSkillRelations_en.csv",
+      "transversalSkillsCollection_en.csv"
+    ],
+    "nested_csvs": [
+      "archive (6)\\Resume\\Resume.csv"
+    ],
+    "pdf_count": 2484,
+    "pdf_alignment": {
+      "total_pdfs": 2484,
+      "categories_in_pdf_only": [],
+      "categories_in_csv_only": [],
+      "counts_match_all": true,
+      "mismatched_counts": {}
+    }
+  },
+  "resume_csv_overview": {
+    "path": "C:\\Users\\sharv\\.gemini\\antigravity\\scratch\\SkillMatch\\dataset\\archive (6)\\Resume\\Resume.csv",
+    "size_mb": 53.67,
+    "rows": 2484,
+    "columns": 4,
+    "column_names": [
+      "ID",
+      "Resume_str",
+      "Resume_html",
+      "Category"
+    ],
+    "dtypes": {
+      "ID": "object",
+      "Resume_str": "object",
+      "Resume_html": "object",
+      "Category": "object"
+    }
+  },
+  "representative_records": [
+    {
+      "row_index": 0,
+      "ID": "16852973",
+      "Category": "HR",
+      "Resume_str_len_chars": 5442,
+      "Resume_str_len_words": 674,
+      "Resume_str_preview": "HR ADMINISTRATOR/MARKETING ASSOCIATE HR ADMINISTRATOR Summary Dedicated Customer Service Manager with 15+ years of experience in Hospitality and Customer Ser...",
+      "Resume_html_present": true
+    },
+    {
+      "row_index": 354,
+      "ID": "19464810",
+      "Category": "TEACHER",
+      "Resume_str_len_chars": 7966,
+      "Resume_str_len_words": 887,
+      "Resume_str_preview": "TEACHER Professional Summary Highly organized and detail-oriented Administrative Professional with more than 10 years experience supplying thorough, organize...",
+      "Resume_html_present": true
+    },
+    {
+      "row_index": 709,
+      "ID": "10466208",
+      "Category": "HEALTHCARE",
+      "Resume_str_len_chars": 7523,
+      "Resume_str_len_words": 902,
+      "Resume_str_preview": "PHARMACEUTICAL SALES REPRESENTATIVE, WOMEN'S HEALTHCARE SPECIALIST Professional Summary Skills PROVEN ADMINISTRATIVE HIGHLY ORGANIZED LEADERSHIP SUPPORT EVEN...",
+      "Resume_html_present": true
+    },
+    {
+      "row_index": 1064,
+      "ID": "10464113",
+      "Category": "SALES",
+      "Resume_str_len_chars": 6428,
+      "Resume_str_len_words": 937,
+      "Resume_str_preview": "SALES EXECUTIVE Summary Sales and Customer Service Professional with proven record of accomplishment growing client list and maintaining existing clients. De...",
+      "Resume_html_present": true
+    },
+    {
+      "row_index": 1418,
+      "ID": "20321582",
+      "Category": "CHEF",
+      "Resume_str_len_chars": 6785,
+      "Resume_str_len_words": 844,
+      "Resume_str_preview": "EXECUTIVE CHEF Professional Summary A Dynamic and accomplished catering and food service professional with prior work in social and corporate markets. Notabl...",
+      "Resume_html_present": true
+    },
+    {
+      "row_index": 1773,
+      "ID": "14554542",
+      "Category": "ENGINEERING",
+      "Resume_str_len_chars": 11856,
+      "Resume_str_len_words": 1566,
+      "Resume_str_preview": "ENGINEERING TECHNICIAN V Experience 04/2014 to 07/2015 Engineering Technician V Company Name \uff0d City , State 04/1996 to 07/2015 Engineering Technician V Compa...",
+      "Resume_html_present": true
+    },
+    {
+      "row_index": 2128,
+      "ID": "23602130",
+      "Category": "PUBLIC-RELATIONS",
+      "Resume_str_len_chars": 2824,
+      "Resume_str_len_words": 368,
+      "Resume_str_preview": "MARKETING AND SPECIAL EVENTS COORDINATOR Summary Detail oriented, organized and personable Event Coordinator relocating from the West Coast. In depth underst...",
+      "Resume_html_present": true
+    },
+    {
+      "row_index": 2483,
+      "ID": "37473139",
+      "Category": "AVIATION",
+      "Resume_str_len_chars": 5234,
+      "Resume_str_len_words": 681,
+      "Resume_str_preview": "STOREKEEPER II Professional Summary The purpose of this document is to secure a responsible career position that fully utilizes educational knowledge and exp...",
+      "Resume_html_present": true
+    }
+  ],
+  "data_quality": {
+    "null_counts": {
+      "ID": 0,
+      "Resume_str": 0,
+      "Resume_html": 0,
+      "Category": 0
+    },
+    "exact_duplicate_rows": 0,
+    "duplicate_ids": 0,
+    "empty_resume_texts": 1,
+    "exact_duplicate_resume_str": 2,
+    "normalized_duplicate_resume_str": 2,
+    "same_category_duplicate_groups": 2,
+    "cross_category_duplicate_groups": 0,
+    "cross_category_duplicate_details": [],
+    "short_resumes_lt_50_words": 1,
+    "short_resumes_lt_100_words_count": 1,
+    "short_resumes_lt_100_words_samples": [
+      {
+        "ID": "12632728",
+        "Category": "BUSINESS-DEVELOPMENT",
+        "words": 0
+      }
+    ],
+    "long_resumes_gt_2000_words": 29,
+    "long_resumes_gt_3000_words": 7,
+    "resume_str_with_html_tags": 0,
+    "resume_str_with_html_entities": 0,
+    "resume_html_with_tags": 2484,
+    "replacement_char_rows": 6,
+    "non_ascii_rows": 1929,
+    "mojibake_rows": 3
+  },
+  "categories": {
+    "count": 24,
+    "min_count": 22,
+    "max_count": 120,
+    "imbalance_ratio": 5.45,
+    "lt_50_samples": {
+      "AUTOMOBILE": 36,
+      "BPO": 22
+    },
+    "lt_100_samples": {
+      "APPAREL": 97,
+      "DIGITAL-MEDIA": 96,
+      "AGRICULTURE": 63,
+      "AUTOMOBILE": 36,
+      "BPO": 22
+    },
+    "distribution": [
+      {
+        "category": "INFORMATION-TECHNOLOGY",
+        "count": 120,
+        "pct": 4.83
+      },
+      {
+        "category": "BUSINESS-DEVELOPMENT",
+        "count": 120,
+        "pct": 4.83
+      },
+      {
+        "category": "ADVOCATE",
+        "count": 118,
+        "pct": 4.75
+      },
+      {
+        "category": "CHEF",
+        "count": 118,
+        "pct": 4.75
+      },
+      {
+        "category": "ENGINEERING",
+        "count": 118,
+        "pct": 4.75
+      },
+      {
+        "category": "ACCOUNTANT",
+        "count": 118,
+        "pct": 4.75
+      },
+      {
+        "category": "FINANCE",
+        "count": 118,
+        "pct": 4.75
+      },
+      {
+        "category": "FITNESS",
+        "count": 117,
+        "pct": 4.71
+      },
+      {
+        "category": "AVIATION",
+        "count": 117,
+        "pct": 4.71
+      },
+      {
+        "category": "SALES",
+        "count": 116,
+        "pct": 4.67
+      },
+      {
+        "category": "BANKING",
+        "count": 115,
+        "pct": 4.63
+      },
+      {
+        "category": "HEALTHCARE",
+        "count": 115,
+        "pct": 4.63
+      },
+      {
+        "category": "CONSULTANT",
+        "count": 115,
+        "pct": 4.63
+      },
+      {
+        "category": "CONSTRUCTION",
+        "count": 112,
+        "pct": 4.51
+      },
+      {
+        "category": "PUBLIC-RELATIONS",
+        "count": 111,
+        "pct": 4.47
+      },
+      {
+        "category": "HR",
+        "count": 110,
+        "pct": 4.43
+      },
+      {
+        "category": "DESIGNER",
+        "count": 107,
+        "pct": 4.31
+      },
+      {
+        "category": "ARTS",
+        "count": 103,
+        "pct": 4.15
+      },
+      {
+        "category": "TEACHER",
+        "count": 102,
+        "pct": 4.11
+      },
+      {
+        "category": "APPAREL",
+        "count": 97,
+        "pct": 3.9
+      },
+      {
+        "category": "DIGITAL-MEDIA",
+        "count": 96,
+        "pct": 3.86
+      },
+      {
+        "category": "AGRICULTURE",
+        "count": 63,
+        "pct": 2.54
+      },
+      {
+        "category": "AUTOMOBILE",
+        "count": 36,
+        "pct": 1.45
+      },
+      {
+        "category": "BPO",
+        "count": 22,
+        "pct": 0.89
+      }
+    ]
+  },
+  "text_analysis": {
+    "length_stats": {
+      "char_min": 21,
+      "char_p5": 2436,
+      "char_median": 5886,
+      "char_mean": 6295.3,
+      "char_p95": 10792,
+      "char_max": 38842,
+      "word_min": 0,
+      "word_p5": 302,
+      "word_median": 757,
+      "word_mean": 811.3,
+      "word_p95": 1398,
+      "word_max": 5190
+    },
+    "vocabulary_size": 44759,
+    "top_unigrams": [
+      {
+        "term": "state",
+        "count": 16100
+      },
+      {
+        "term": "company",
+        "count": 15088
+      },
+      {
+        "term": "city",
+        "count": 15066
+      },
+      {
+        "term": "management",
+        "count": 12113
+      },
+      {
+        "term": "sales",
+        "count": 8218
+      },
+      {
+        "term": "customer",
+        "count": 7796
+      },
+      {
+        "term": "business",
+        "count": 7771
+      },
+      {
+        "term": "skills",
+        "count": 7711
+      },
+      {
+        "term": "new",
+        "count": 6360
+      },
+      {
+        "term": "service",
+        "count": 6050
+      },
+      {
+        "term": "team",
+        "count": 5920
+      },
+      {
+        "term": "development",
+        "count": 5717
+      },
+      {
+        "term": "experience",
+        "count": 5621
+      },
+      {
+        "term": "training",
+        "count": 5608
+      },
+      {
+        "term": "project",
+        "count": 5332
+      },
+      {
+        "term": "work",
+        "count": 4712
+      },
+      {
+        "term": "manager",
+        "count": 4515
+      },
+      {
+        "term": "information",
+        "count": 4486
+      },
+      {
+        "term": "marketing",
+        "count": 4464
+      },
+      {
+        "term": "financial",
+        "count": 4221
+      },
+      {
+        "term": "office",
+        "count": 4133
+      },
+      {
+        "term": "support",
+        "count": 4105
+      },
+      {
+        "term": "education",
+        "count": 4091
+      },
+      {
+        "term": "including",
+        "count": 4041
+      },
+      {
+        "term": "staff",
+        "count": 3931
+      }
+    ],
+    "top_bigrams": [
+      {
+        "term": "city state",
+        "count": 14107
+      },
+      {
+        "term": "company city",
+        "count": 9903
+      },
+      {
+        "term": "customer service",
+        "count": 2999
+      },
+      {
+        "term": "project management",
+        "count": 1190
+      },
+      {
+        "term": "current company",
+        "count": 1177
+      },
+      {
+        "term": "microsoft office",
+        "count": 1144
+      },
+      {
+        "term": "university city",
+        "count": 1105
+      },
+      {
+        "term": "high school",
+        "count": 1066
+      },
+      {
+        "term": "business development",
+        "count": 912
+      },
+      {
+        "term": "communication skills",
+        "count": 840
+      },
+      {
+        "term": "human resources",
+        "count": 813
+      },
+      {
+        "term": "public relations",
+        "count": 781
+      },
+      {
+        "term": "social media",
+        "count": 760
+      },
+      {
+        "term": "january company",
+        "count": 725
+      },
+      {
+        "term": "bachelor science",
+        "count": 720
+      },
+      {
+        "term": "manager company",
+        "count": 707
+      },
+      {
+        "term": "business administration",
+        "count": 667
+      },
+      {
+        "term": "information technology",
+        "count": 655
+      },
+      {
+        "term": "college city",
+        "count": 644
+      },
+      {
+        "term": "policies procedures",
+        "count": 623
+      }
+    ],
+    "skillmatch_catalog_avg_skills_per_resume": 2.77,
+    "skillmatch_catalog_median_skills_per_resume": 2.0,
+    "resumes_with_zero_catalog_skills": 213,
+    "top_catalog_skills": [
+      {
+        "skill": "Communication",
+        "resumes": 1297
+      },
+      {
+        "skill": "Leadership",
+        "resumes": 1110
+      },
+      {
+        "skill": "Excel",
+        "resumes": 931
+      },
+      {
+        "skill": "Teamwork",
+        "resumes": 709
+      },
+      {
+        "skill": "Problem Solving",
+        "resumes": 506
+      },
+      {
+        "skill": "Time Management",
+        "resumes": 374
+      },
+      {
+        "skill": "SQL",
+        "resumes": 178
+      },
+      {
+        "skill": "Critical Thinking",
+        "resumes": 170
+      },
+      {
+        "skill": "Statistics",
+        "resumes": 166
+      },
+      {
+        "skill": "HTML",
+        "resumes": 157
+      },
+      {
+        "skill": "C",
+        "resumes": 126
+      },
+      {
+        "skill": "Adaptability",
+        "resumes": 110
+      },
+      {
+        "skill": "Linux",
+        "resumes": 89
+      },
+      {
+        "skill": "Agile",
+        "resumes": 88
+      },
+      {
+        "skill": "CSS",
+        "resumes": 70
+      },
+      {
+        "skill": "C++",
+        "resumes": 67
+      },
+      {
+        "skill": "Java",
+        "resumes": 67
+      },
+      {
+        "skill": "SQL Server",
+        "resumes": 61
+      },
+      {
+        "skill": "JavaScript",
+        "resumes": 58
+      },
+      {
+        "skill": "PHP",
+        "resumes": 44
+      },
+      {
+        "skill": "Python",
+        "resumes": 40
+      },
+      {
+        "skill": "MySQL",
+        "resumes": 39
+      },
+      {
+        "skill": "C#",
+        "resumes": 38
+      },
+      {
+        "skill": "R",
+        "resumes": 28
+      },
+      {
+        "skill": "Tableau",
+        "resumes": 26
+      }
+    ],
+    "special_term_resume_counts": {
+      "C++": 64,
+      "C#": 38,
+      ".NET": 29,
+      "SQL": 178,
+      "Python": 40,
+      "Java": 67,
+      "JavaScript": 56,
+      "AWS": 22,
+      "Azure": 11,
+      "Docker": 2,
+      "Excel": 960,
+      "SAP": 189,
+      "HTML": 143,
+      "CSS": 65,
+      "PHP": 44
+    }
+  },
+  "leakage_investigation": {
+    "near_duplicate_pairs_cos_ge_0_90": 16,
+    "near_duplicate_pairs_cos_ge_0_95": 12,
+    "cross_category_near_dups_cos_ge_0_90": 0,
+    "near_duplicate_examples": [
+      {
+        "id_a": "13879043",
+        "cat_a": "HR",
+        "id_b": "17412079",
+        "cat_b": "HR",
+        "cosine_sim": 0.9521
+      },
+      {
+        "id_a": "16186411",
+        "cat_a": "INFORMATION-TECHNOLOGY",
+        "id_b": "26746496",
+        "cat_b": "INFORMATION-TECHNOLOGY",
+        "cosine_sim": 0.9812
+      },
+      {
+        "id_a": "20400279",
+        "cat_a": "ADVOCATE",
+        "id_b": "97405769",
+        "cat_b": "ADVOCATE",
+        "cosine_sim": 0.9275
+      },
+      {
+        "id_a": "27213082",
+        "cat_a": "BUSINESS-DEVELOPMENT",
+        "id_b": "31813535",
+        "cat_b": "BUSINESS-DEVELOPMENT",
+        "cosine_sim": 0.9364
+      },
+      {
+        "id_a": "87520378",
+        "cat_a": "HEALTHCARE",
+        "id_b": "58879993",
+        "cat_b": "HEALTHCARE",
+        "cosine_sim": 0.9904
+      },
+      {
+        "id_a": "15603319",
+        "cat_a": "AGRICULTURE",
+        "id_b": "18242317",
+        "cat_b": "AGRICULTURE",
+        "cosine_sim": 0.979
+      },
+      {
+        "id_a": "19473948",
+        "cat_a": "SALES",
+        "id_b": "71772815",
+        "cat_b": "SALES",
+        "cosine_sim": 0.9994
+      },
+      {
+        "id_a": "19007667",
+        "cat_a": "CHEF",
+        "id_b": "26718039",
+        "cat_b": "CHEF",
+        "cosine_sim": 0.9606
+      },
+      {
+        "id_a": "34452806",
+        "cat_a": "CHEF",
+        "id_b": "21611637",
+        "cat_b": "CHEF",
+        "cosine_sim": 0.9446
+      },
+      {
+        "id_a": "19147603",
+        "cat_a": "FINANCE",
+        "id_b": "28398216",
+        "cat_b": "FINANCE",
+        "cosine_sim": 1.0
+      }
+    ],
+    "category_name_in_full_text_total": 2192,
+    "category_name_in_full_text_pct": 88.2,
+    "category_name_in_first_120_chars_total": 1624,
+    "category_name_in_first_120_chars_pct": 65.4,
+    "per_category_leakage": {
+      "ACCOUNTANT": {
+        "total": 118,
+        "in_full_text": 118,
+        "in_full_pct": 100.0,
+        "in_first_120_chars": 117,
+        "in_header_pct": 99.2
+      },
+      "ADVOCATE": {
+        "total": 118,
+        "in_full_text": 96,
+        "in_full_pct": 81.4,
+        "in_first_120_chars": 81,
+        "in_header_pct": 68.6
+      },
+      "AGRICULTURE": {
+        "total": 63,
+        "in_full_text": 29,
+        "in_full_pct": 46.0,
+        "in_first_120_chars": 4,
+        "in_header_pct": 6.3
+      },
+      "APPAREL": {
+        "total": 97,
+        "in_full_text": 51,
+        "in_full_pct": 52.6,
+        "in_first_120_chars": 7,
+        "in_header_pct": 7.2
+      },
+      "ARTS": {
+        "total": 103,
+        "in_full_text": 88,
+        "in_full_pct": 85.4,
+        "in_first_120_chars": 24,
+        "in_header_pct": 23.3
+      },
+      "AUTOMOBILE": {
+        "total": 36,
+        "in_full_text": 15,
+        "in_full_pct": 41.7,
+        "in_first_120_chars": 2,
+        "in_header_pct": 5.6
+      },
+      "AVIATION": {
+        "total": 117,
+        "in_full_text": 97,
+        "in_full_pct": 82.9,
+        "in_first_120_chars": 28,
+        "in_header_pct": 23.9
+      },
+      "BANKING": {
+        "total": 115,
+        "in_full_text": 92,
+        "in_full_pct": 80.0,
+        "in_first_120_chars": 38,
+        "in_header_pct": 33.0
+      },
+      "BPO": {
+        "total": 22,
+        "in_full_text": 10,
+        "in_full_pct": 45.5,
+        "in_first_120_chars": 2,
+        "in_header_pct": 9.1
+      },
+      "BUSINESS-DEVELOPMENT": {
+        "total": 120,
+        "in_full_text": 118,
+        "in_full_pct": 98.3,
+        "in_first_120_chars": 118,
+        "in_header_pct": 98.3
+      },
+      "CHEF": {
+        "total": 118,
+        "in_full_text": 107,
+        "in_full_pct": 90.7,
+        "in_first_120_chars": 98,
+        "in_header_pct": 83.1
+      },
+      "CONSTRUCTION": {
+        "total": 112,
+        "in_full_text": 112,
+        "in_full_pct": 100.0,
+        "in_first_120_chars": 89,
+        "in_header_pct": 79.5
+      },
+      "CONSULTANT": {
+        "total": 115,
+        "in_full_text": 115,
+        "in_full_pct": 100.0,
+        "in_first_120_chars": 114,
+        "in_header_pct": 99.1
+      },
+      "DESIGNER": {
+        "total": 107,
+        "in_full_text": 107,
+        "in_full_pct": 100.0,
+        "in_first_120_chars": 106,
+        "in_header_pct": 99.1
+      },
+      "DIGITAL-MEDIA": {
+        "total": 96,
+        "in_full_text": 39,
+        "in_full_pct": 40.6,
+        "in_first_120_chars": 10,
+        "in_header_pct": 10.4
+      },
+      "ENGINEERING": {
+        "total": 118,
+        "in_full_text": 118,
+        "in_full_pct": 100.0,
+        "in_first_120_chars": 118,
+        "in_header_pct": 100.0
+      },
+      "FINANCE": {
+        "total": 118,
+        "in_full_text": 118,
+        "in_full_pct": 100.0,
+        "in_first_120_chars": 118,
+        "in_header_pct": 100.0
+      },
+      "FITNESS": {
+        "total": 117,
+        "in_full_text": 100,
+        "in_full_pct": 85.5,
+        "in_first_120_chars": 33,
+        "in_header_pct": 28.2
+      },
+      "HEALTHCARE": {
+        "total": 115,
+        "in_full_text": 115,
+        "in_full_pct": 100.0,
+        "in_first_120_chars": 51,
+        "in_header_pct": 44.3
+      },
+      "HR": {
+        "total": 110,
+        "in_full_text": 110,
+        "in_full_pct": 100.0,
+        "in_first_120_chars": 110,
+        "in_header_pct": 100.0
+      },
+      "INFORMATION-TECHNOLOGY": {
+        "total": 120,
+        "in_full_text": 113,
+        "in_full_pct": 94.2,
+        "in_first_120_chars": 93,
+        "in_header_pct": 77.5
+      },
+      "PUBLIC-RELATIONS": {
+        "total": 111,
+        "in_full_text": 106,
+        "in_full_pct": 95.5,
+        "in_first_120_chars": 47,
+        "in_header_pct": 42.3
+      },
+      "SALES": {
+        "total": 116,
+        "in_full_text": 116,
+        "in_full_pct": 100.0,
+        "in_first_120_chars": 116,
+        "in_header_pct": 100.0
+      },
+      "TEACHER": {
+        "total": 102,
+        "in_full_text": 102,
+        "in_full_pct": 100.0,
+        "in_first_120_chars": 100,
+        "in_header_pct": 98.0
+      }
+    },
+    "header_samples": [
+      "HR ADMINISTRATOR/MARKETING ASSOCIATE HR ADMINISTRATOR Summary Dedicated Customer Service Manager ...",
+      "INFORMATION TECHNOLOGY SPECIALIST Summary Recent graduate seeking opportunity in hardware and sof...",
+      "DOMESTIC VIOLENCE COUNSELOR ADVOCATE Summary I am a responsible self-starter who communicates wel...",
+      "PRACTICE MANAGER Education and Training Certificate of Completion: Health Information Technology ...",
+      "RISK SPECIALIST Professional Summary Sales and operations professional with experience in the who...",
+      "DIRECTOR Professional Summary Skills PPC Digital Media Planning DSP Behavioral Targeting Comscore...",
+      "FINANCE OFFICER Professional Summary Bilingual self-starter with broad customer service backgroun...",
+      "ENGINEERING MANAGER Core Qualifications Executive Decision Maker Process Design & Improvement New...",
+      "DIRECTOR OF FACILITIES AND CONSTRUCTION Executive Profile As a Mechanical Engineer, I find it tre...",
+      "FINANCIAL ANALYST INTERN Skills Financial Planning & Analysis, Analytical skills, Forecasting, Po..."
+    ]
+  },
+  "esco_compatibility": {
+    "esco_occupations_total": 2942,
+    "esco_skills_total": 13485,
+    "direct_category_matches_count": 5,
+    "direct_category_matches": {
+      "ACCOUNTANT": "exact preferredLabel: 'accountant'",
+      "ADVOCATE": "exact altLabel: 'advocate'",
+      "CHEF": "exact preferredLabel: 'chef'",
+      "DESIGNER": "exact altLabel: 'designer'",
+      "TEACHER": "exact altLabel: 'teacher'"
+    },
+    "partial_or_unmatched_categories": {
+      "AGRICULTURE": [
+        "agriculture, forestry and fishery vocational teacher"
+      ],
+      "APPAREL": [
+        "protective clothing apparel manufacturer",
+        "wearing apparel patternmaker",
+        "wearing apparel presser"
+      ],
+      "ARTS": [
+        "performing arts theatre instructor",
+        "electronic and telecommunications equipment and parts distribution manager",
+        "motor vehicles parts advisor",
+        "wholesale merchant in electronic and telecommunications equipment and parts",
+        "industrial arts vocational teacher"
+      ],
+      "AUTOMOBILE": [],
+      "AVIATION": [
+        "aviation meteorologist",
+        "aviation communications and frequency coordination manager",
+        "aviation ground systems engineer",
+        "aviation data communications manager",
+        "aviation surveillance and code coordination manager"
+      ],
+      "BANKING": [
+        "banking products manager",
+        "corporate banking manager",
+        "relationship banking manager"
+      ],
+      "BPO": [],
+      "BUSINESS-DEVELOPMENT": [
+        "ICT business development manager"
+      ],
+      "CONSTRUCTION": [
+        "bridge construction supervisor",
+        "construction general supervisor",
+        "construction painter",
+        "construction scaffolder",
+        "waterway construction labourer"
+      ],
+      "CONSULTANT": [
+        "recruitment consultant",
+        "actuarial consultant",
+        "ICT security consultant",
+        "renewable energy consultant",
+        "consultant social worker"
+      ],
+      "DIGITAL-MEDIA": [
+        "digital media designer"
+      ],
+      "ENGINEERING": [
+        "marine engineering technician",
+        "aerospace engineering technician",
+        "microelectronics engineering technician",
+        "rolling stock engineering technician",
+        "civil engineering technician"
+      ],
+      "FINANCE": [
+        "public finance accountant"
+      ],
+      "FITNESS": [
+        "fitness instructor"
+      ],
+      "HEALTHCARE": [
+        "healthcare inspector",
+        "healthcare institution manager",
+        "healthcare consultant",
+        "healthcare specialist lecturer",
+        "healthcare assistant"
+      ],
+      "HR": [
+        "bathroom fitter",
+        "thread rolling machine operator",
+        "kitchen and bathroom shop manager",
+        "chromatographer",
+        "anthropology lecturer"
+      ],
+      "INFORMATION-TECHNOLOGY": [],
+      "PUBLIC-RELATIONS": [
+        "public relations manager",
+        "public relations officer"
+      ],
+      "SALES": [
+        "commercial sales representative",
+        "ICT presales engineer",
+        "motor vehicle aftersales manager",
+        "online sales channel manager",
+        "technical sales representative in agricultural machinery and equipment"
+      ]
+    },
+    "sample_resumes_checked_for_esco_skills": 240,
+    "esco_preferred_labels_len5plus_checked": 13454,
+    "esco_preferred_labels_matched_in_sample": 308,
+    "matched_esco_skill_examples": [
+      "advise customers",
+      "criminology",
+      "legal studies",
+      "mergers and acquisitions",
+      "warehouse operations",
+      "literature",
+      "financial products",
+      "statistical process control",
+      "gather data",
+      "communicate with customers",
+      "informatica powercenter",
+      "systems thinking",
+      "apache tomcat",
+      "computer forensics",
+      "patents",
+      "nutrition",
+      "business intelligence",
+      "telecommunications engineering",
+      "adobe photoshop",
+      "spanish",
+      "customer service",
+      "insurance law",
+      "communication",
+      "web analytics",
+      "fine arts"
+    ]
+  }
+}
