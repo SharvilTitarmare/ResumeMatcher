@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # SkillMatch — AI-Powered Resume Analysis, Job Matching & Career Development Platform
 
 SkillMatch is a full-stack application built with **FastAPI**, **React (Vite + Material UI)**, **SQLAlchemy**, **Scikit-learn**, and **Sentence Transformers**. It helps candidates evaluate resumes against target job descriptions, identify skill gaps, review heuristic ATS feedback, track structured learning roadmaps, consult a contextual career advisor, and export PDF analysis reports.
@@ -141,3 +142,7 @@ npm test
 - Password reset returns `dev_reset_token` in development/testing mode; connect an SMTP service for production email delivery.
 - Course links point to official documentation and live provider search pages; connect Udemy/Coursera APIs to display verified live prices, durations, and ratings.
 - Career Advisor uses a transparent rule-based contextual fallback unless `GEMINI_API_KEY` or `OPENAI_API_KEY` is configured.
+=======
+# ResumeMatcher
+SkillMatch AI is an ML-powered resume analysis and job matching platform that classifies resumes, extracts skills using NLP, maps them to the ESCO framework, and identifies suitable job roles and skill gaps to support smarter, data-driven career decisions.
+>>>>>>> bdda3be5ba75a548f4f031671bf3fd5678d9af04
