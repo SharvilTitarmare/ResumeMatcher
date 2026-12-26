@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   Alert,
+  Avatar,
   Box,
   Button,
   Card,
@@ -26,15 +27,13 @@ import {
 } from 'chart.js';
 import { Bar, Doughnut, Line } from 'react-chartjs-2';
 import {
-  AlertCircle,
   ArrowRight,
-  Award,
-  BookOpen,
+  Bookmark,
   BrainCircuit,
   FileText,
   ScanSearch,
-  TrendingUp,
   UploadCloud,
+  Wrench,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -54,19 +53,10 @@ ChartJS.register(
   Legend
 );
 
-const STAT_CARDS = [
-  { key: 'total_resumes', label: 'Uploaded Resumes', icon: FileText, color: '#4338CA', bg: '#EEF2FF' },
-  { key: 'total_analyses', label: 'Job Analyses', icon: ScanSearch, color: '#7C3AED', bg: '#F5F3FF' },
-  { key: 'average_score', label: 'Average Match Score', icon: TrendingUp, color: '#0284C7', bg: '#E0F2FE', suffix: '%' },
-  { key: 'highest_score', label: 'Highest Match Score', icon: Award, color: '#059669', bg: '#D1FAE5', suffix: '%' },
-  { key: 'missing_skills_count', label: 'Missing Skills', icon: AlertCircle, color: '#D97706', bg: '#FEF3C7' },
-  { key: 'recommendations_count', label: 'Recommendations', icon: BookOpen, color: '#4F46E5', bg: '#E0E7FF' },
-];
-
 const CHART_PALETTE = ['#4338CA', '#7C3AED', '#0284C7', '#059669', '#D97706', '#DC2626', '#EC4899', '#14B8A6'];
 
 export default function DashboardPage() {
-  const { user } = useAuth();
+  const { user, avatarUrl } = useAuth();
   const navigate = useNavigate();
   const [overview, setOverview] = useState(null);
   const [analytics, setAnalytics] = useState(null);
@@ -104,23 +94,34 @@ export default function DashboardPage() {
       <Box sx={{ py: 12, textAlign: 'center' }}>
         <CircularProgress />
         <Typography variant="body2" color="text.secondary" sx={{ mt: 2 }}>
-          Loading your dashboard...
+          Loading your personalized dashboard...
         </Typography>
       </Box>
     );
   }
 
+  const statCards = [
+    { label: 'Uploaded Resumes', val: overview?.total_resumes ?? 0, icon: FileText, color: '#4338CA', bg: '#EEF2FF', to: '/resumes' },
+    { label: 'AI Analyses', val: overview?.persisted_ai_analyses ?? 0, icon: BrainCircuit, color: '#7C3AED', bg: '#F5F3FF', to: '/insights' },
+    { label: 'JD Match Runs', val: overview?.total_analyses ?? 0, icon: ScanSearch, color: '#0284C7', bg: '#E0F2FE', to: '/analysis' },
+    { label: 'Extracted Skills', val: overview?.total_extracted_skills ?? 0, icon: Wrench, color: '#059669', bg: '#D1FAE5', to: '/skills' },
+    { label: 'Saved Occupations', val: overview?.saved_occupations_count ?? 0, icon: Bookmark, color: '#D97706', bg: '#FEF3C7', to: '/saved-occupations' },
+  ];
+
+  const initials = `${user?.first_name?.[0] || ''}${user?.last_name?.[0] || ''}`.toUpperCase() || 'U';
+  const ci = overview?.career_intelligence || {};
+  const compPct = overview?.profile_completion?.percentage ?? 0;
+
   const scoreHistoryData = {
     labels: (analytics?.score_history || []).map((d) => d.label),
     datasets: [
       {
-        label: 'Match Score (%)',
+        label: 'JD Match Score (%)',
         data: (analytics?.score_history || []).map((d) => d.overall_score),
         borderColor: '#4338CA',
         backgroundColor: 'rgba(67, 56, 202, 0.12)',
         tension: 0.35,
         fill: true,
-        pointRadius: 4,
       },
       {
         label: 'ATS Heuristic',
@@ -129,7 +130,6 @@ export default function DashboardPage() {
         backgroundColor: 'transparent',
         borderDash: [5, 5],
         tension: 0.35,
-        pointRadius: 3,
       },
     ],
   };
@@ -137,98 +137,76 @@ export default function DashboardPage() {
   const skillsDistData = {
     labels: (analytics?.skills_distribution || []).map((d) => d.category),
     datasets: [
-      {
-        data: (analytics?.skills_distribution || []).map((d) => d.count),
-        backgroundColor: CHART_PALETTE,
-        borderWidth: 2,
-        borderColor: '#FFFFFF',
-      },
+      { data: (analytics?.skills_distribution || []).map((d) => d.count), backgroundColor: CHART_PALETTE, borderWidth: 2, borderColor: '#FFFFFF' },
     ],
   };
 
-  const matchedMissingData = {
-    labels: (analytics?.matched_vs_missing || []).map((d) => d.label),
+  const occAlignData = {
+    labels: (analytics?.occupation_alignment || []).map((d) => d.label),
     datasets: [
-      {
-        label: 'Matched',
-        data: (analytics?.matched_vs_missing || []).map((d) => d.matched),
-        backgroundColor: '#059669',
-        borderRadius: 6,
-      },
-      {
-        label: 'Missing',
-        data: (analytics?.matched_vs_missing || []).map((d) => d.missing),
-        backgroundColor: '#EF4444',
-        borderRadius: 6,
-      },
+      { label: 'ESCO Alignment (%)', data: (analytics?.occupation_alignment || []).map((d) => d.score), backgroundColor: '#4338CA', borderRadius: 6 },
     ],
   };
 
-  const activityData = {
-    labels: (analytics?.activity_series || []).map((d) => d.date),
+  const gapBarData = {
+    labels: (analytics?.skill_gaps || []).map((d) => d.skill),
     datasets: [
-      {
-        label: 'Analyses Run',
-        data: (analytics?.activity_series || []).map((d) => d.count),
-        backgroundColor: '#6366F1',
-        borderRadius: 6,
-      },
+      { label: 'Recommended by # Top Roles', data: (analytics?.skill_gaps || []).map((d) => d.count), backgroundColor: '#EF4444', borderRadius: 6 },
     ],
   };
-
-  const hasAnalyses = (analytics?.score_history?.length || 0) > 0;
-  const hasSkills = (analytics?.skills_distribution?.length || 0) > 0;
 
   return (
     <Box>
-      {/* Header & Quick Actions */}
-      <Stack
-        direction={{ xs: 'column', sm: 'row' }}
-        justifyContent="space-between"
-        alignItems={{ xs: 'flex-start', sm: 'center' }}
-        spacing={2}
-        sx={{ mb: 3 }}
-      >
-        <Box>
-          <Typography variant="h4" fontWeight={800}>
-            Welcome back, {user?.first_name || user?.username}
-          </Typography>
-          <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
-            Track your real resume compatibility scores, skill gaps, and learning progress.
-          </Typography>
-        </Box>
-        <Stack direction="row" spacing={1.25} flexWrap="wrap" useFlexGap>
-          <Button variant="outlined" startIcon={<BrainCircuit size={17} />} onClick={() => navigate('/insights')}>
-            AI Insights
-          </Button>
-          <Button variant="outlined" startIcon={<UploadCloud size={17} />} onClick={() => navigate('/resumes')}>
-            Upload Resume
-          </Button>
-          <Button variant="contained" startIcon={<ScanSearch size={17} />} onClick={() => navigate('/analysis')}>
-            New Analysis
-          </Button>
+      {/* Welcome & Profile Completion Header */}
+      <Card sx={{ p: 3, mb: 3, background: 'linear-gradient(135deg, #FFFFFF 0%, #F5F3FF 100%)' }}>
+        <Stack direction={{ xs: 'column', md: 'row' }} justifyContent="space-between" alignItems={{ md: 'center' }} spacing={2.5}>
+          <Stack direction="row" spacing={2} alignItems="center">
+            <Avatar src={avatarUrl || undefined} sx={{ width: 62, height: 62, bgcolor: 'primary.main', fontSize: 22, fontWeight: 700 }}>
+              {initials}
+            </Avatar>
+            <Box>
+              <Typography variant="h4" fontWeight={800}>
+                Welcome back, {user?.full_name || user?.first_name || user?.username}
+              </Typography>
+              <Typography variant="body2" color="text.secondary">
+                Your personalized career intelligence workspace backed by your local database.
+              </Typography>
+            </Box>
+          </Stack>
+          <Stack direction="row" spacing={1.25} flexWrap="wrap" useFlexGap>
+            <Button variant="outlined" startIcon={<UploadCloud size={16} />} onClick={() => navigate('/resumes')}>Upload Resume</Button>
+            <Button variant="contained" startIcon={<BrainCircuit size={16} />} onClick={() => navigate('/insights')}>Analyze Resume</Button>
+          </Stack>
         </Stack>
-      </Stack>
+
+        <Box sx={{ mt: 2.5, pt: 2, borderTop: '1px solid #E2E8F0' }}>
+          <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 0.75 }}>
+            <Typography variant="caption" fontWeight={700} color="text.secondary">
+              PROFILE COMPLETION — {compPct}%
+            </Typography>
+            {compPct < 100 && (
+              <Button size="small" onClick={() => navigate('/profile')}>Complete Profile</Button>
+            )}
+          </Stack>
+          <LinearProgress variant="determinate" value={compPct} sx={{ height: 8, borderRadius: 4 }} />
+        </Box>
+      </Card>
 
       {error && <Alert severity="error" sx={{ mb: 3 }}>{error}</Alert>}
 
       {/* Stat Cards */}
       <Grid container spacing={2.25} sx={{ mb: 3 }}>
-        {STAT_CARDS.map(({ key, label, icon: Icon, color, bg, suffix = '' }) => (
-          <Grid item xs={12} sm={6} lg={4} xl={2} key={key}>
-            <Card sx={{ height: '100%' }}>
+        {statCards.map(({ label, val, icon: Icon, color, bg, to }) => (
+          <Grid item xs={6} sm={4} lg={2.4} key={label}>
+            <Card onClick={() => navigate(to)} sx={{ cursor: 'pointer', '&:hover': { borderColor: 'primary.light' } }}>
               <CardContent sx={{ p: 2.25 }}>
                 <Stack direction="row" justifyContent="space-between" alignItems="flex-start">
                   <Box>
-                    <Typography variant="caption" color="text.secondary" fontWeight={600}>
-                      {label}
-                    </Typography>
-                    <Typography variant="h4" fontWeight={800} sx={{ mt: 0.75, color: 'text.primary' }}>
-                      {overview ? `${overview[key] ?? 0}${suffix}` : `0${suffix}`}
-                    </Typography>
+                    <Typography variant="caption" color="text.secondary" fontWeight={600}>{label}</Typography>
+                    <Typography variant="h4" fontWeight={800} sx={{ mt: 0.5 }}>{val}</Typography>
                   </Box>
-                  <Box sx={{ width: 38, height: 38, borderRadius: 2.5, bgcolor: bg, color, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <Icon size={19} />
+                  <Box sx={{ width: 36, height: 36, borderRadius: 2, bgcolor: bg, color, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <Icon size={18} />
                   </Box>
                 </Stack>
               </CardContent>
@@ -237,181 +215,158 @@ export default function DashboardPage() {
         ))}
       </Grid>
 
-      {/* Learning Progress & Next Actions */}
+      {/* Career Intelligence Summary + Next Actions */}
       <Grid container spacing={2.5} sx={{ mb: 3 }}>
-        <Grid item xs={12} md={6}>
+        <Grid item xs={12} md={7}>
           <Card sx={{ p: 2.5, height: '100%' }}>
-            <Typography variant="h6" fontWeight={700} sx={{ mb: 1.5 }}>Skill Development Progress</Typography>
-            <Stack direction="row" justifyContent="space-between" sx={{ mb: 0.75 }}>
-              <Typography variant="body2" color="text.secondary">
-                {overview?.completed_recommendations || 0} completed · {overview?.in_progress_recommendations || 0} in progress
-              </Typography>
-              <Typography variant="body2" fontWeight={700} color="primary.main">
-                {overview?.learning_progress_pct || 0}%
-              </Typography>
+            <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 1.5 }}>
+              <Typography variant="h6" fontWeight={700}>Career Intelligence Snapshot</Typography>
+              <Button size="small" onClick={() => navigate('/career')}>Full Recommendations</Button>
             </Stack>
-            <LinearProgress
-              variant="determinate"
-              value={overview?.learning_progress_pct || 0}
-              sx={{ height: 10, borderRadius: 5, bgcolor: '#E2E8F0', mb: 2 }}
-            />
-            <Typography variant="body2" color="text.secondary">
-              {overview?.recommendations_count
-                ? `You have ${overview.recommendations_count} personalized learning resource(s) saved across your analyses.`
-                : 'Run a job analysis to generate learning recommendations for your missing skills.'}
-            </Typography>
+            {ci.latest_predicted_category ? (
+              <Stack spacing={1.75}>
+                <Stack direction="row" spacing={1.5} alignItems="center" flexWrap="wrap" useFlexGap>
+                  <Typography variant="body2" color="text.secondary">Predicted Category:</Typography>
+                  <Chip label={`${ci.latest_predicted_category} (${ci.latest_confidence_pct ?? 0}%)`} color="primary" size="small" />
+                  <Typography variant="caption" color="text.secondary">from {ci.latest_analyzed_resume}</Typography>
+                </Stack>
+                <Box>
+                  <Typography variant="caption" fontWeight={700} color="text.secondary">Top Extracted Skills</Typography>
+                  <Stack direction="row" spacing={0.6} flexWrap="wrap" useFlexGap sx={{ mt: 0.5 }}>
+                    {(ci.top_extracted_skills || []).map((sk) => (
+                      <Chip key={sk} label={sk} size="small" sx={{ bgcolor: '#EEF2FF', color: '#3730A3' }} />
+                    ))}
+                  </Stack>
+                </Box>
+                {(ci.identified_skill_gaps?.length || 0) > 0 && (
+                  <Box>
+                    <Typography variant="caption" fontWeight={700} color="error.dark">Top Skill Gaps to Close</Typography>
+                    <Stack direction="row" spacing={0.6} flexWrap="wrap" useFlexGap sx={{ mt: 0.5 }}>
+                      {ci.identified_skill_gaps.slice(0, 6).map((g) => (
+                        <Chip key={g.skill} label={g.skill} size="small" sx={{ bgcolor: '#FEE2E2', color: '#991B1B' }} />
+                      ))}
+                    </Stack>
+                  </Box>
+                )}
+              </Stack>
+            ) : (
+              <EmptyBox message="Upload a resume and run Analyze Resume to populate your predicted category, ESCO occupation recommendations, and skill gaps." label="Analyze Resume" onClick={() => navigate('/insights')} />
+            )}
           </Card>
         </Grid>
 
-        <Grid item xs={12} md={6}>
+        <Grid item xs={12} md={5}>
           <Card sx={{ p: 2.5, height: '100%' }}>
             <Typography variant="h6" fontWeight={700} sx={{ mb: 1.5 }}>Recommended Next Actions</Typography>
-            <Stack spacing={1.25}>
-              {(overview?.next_actions || []).map((act) => (
-                <Stack
-                  key={act.title}
-                  direction="row"
-                  justifyContent="space-between"
-                  alignItems="center"
-                  onClick={() => navigate(act.route)}
-                  sx={{
-                    p: 1.25,
-                    borderRadius: 2,
-                    bgcolor: '#F8FAFC',
-                    border: '1px solid #E2E8F0',
-                    cursor: 'pointer',
-                    '&:hover': { borderColor: 'primary.light', bgcolor: '#EEF2FF' },
-                  }}
-                >
-                  <Stack direction="row" spacing={1.25} alignItems="center">
-                    <Chip
-                      label={act.priority}
-                      size="small"
-                      color={act.priority === 'High' ? 'error' : act.priority === 'Medium' ? 'warning' : 'default'}
-                    />
-                    <Typography variant="body2" fontWeight={500}>{act.title}</Typography>
+            {(overview?.next_actions?.length || 0) === 0 ? (
+              <Typography variant="body2" color="text.secondary">You&apos;re all caught up! Keep exploring occupations or updating your resume.</Typography>
+            ) : (
+              <Stack spacing={1.25}>
+                {overview.next_actions.map((act) => (
+                  <Stack
+                    key={act.title}
+                    direction="row"
+                    justifyContent="space-between"
+                    alignItems="center"
+                    onClick={() => navigate(act.route)}
+                    sx={{ p: 1.25, borderRadius: 2, bgcolor: '#F8FAFC', border: '1px solid #E2E8F0', cursor: 'pointer', '&:hover': { bgcolor: '#EEF2FF', borderColor: 'primary.light' } }}
+                  >
+                    <Stack direction="row" spacing={1} alignItems="center">
+                      <Chip label={act.priority} size="small" color={act.priority === 'High' ? 'error' : act.priority === 'Medium' ? 'warning' : 'default'} />
+                      <Typography variant="body2" fontWeight={500}>{act.title}</Typography>
+                    </Stack>
+                    <ArrowRight size={15} color="#64748B" />
                   </Stack>
-                  <ArrowRight size={16} color="#64748B" />
-                </Stack>
-              ))}
-            </Stack>
+                ))}
+              </Stack>
+            )}
           </Card>
         </Grid>
       </Grid>
 
-      {/* Charts */}
+      {/* Visualizations */}
       <Grid container spacing={2.5} sx={{ mb: 3 }}>
-        <Grid item xs={12} lg={7}>
+        <Grid item xs={12} lg={6}>
           <Card sx={{ p: 2.5, height: '100%' }}>
-            <Typography variant="h6" fontWeight={700} sx={{ mb: 2 }}>Match Score History</Typography>
-            {hasAnalyses ? (
-              <Box sx={{ height: 270 }}>
-                <Line
-                  data={scoreHistoryData}
-                  options={{
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    scales: { y: { min: 0, max: 100 } },
-                    plugins: { legend: { position: 'top' } },
-                  }}
-                />
+            <Typography variant="h6" fontWeight={700} sx={{ mb: 2 }}>Top Recommended Occupations (ESCO Alignment)</Typography>
+            {(analytics?.occupation_alignment?.length || 0) > 0 ? (
+              <Box sx={{ height: 240 }}>
+                <Bar data={occAlignData} options={{ indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { min: 0, max: 100 } } }} />
               </Box>
             ) : (
-              <EmptyChartState message="No analyses yet. Run a job analysis to see your match score history." actionLabel="Analyze Resume" onAction={() => navigate('/analysis')} />
+              <EmptyBox message="Run Analyze Resume to visualize your top ESCO occupation alignment." />
+            )}
+          </Card>
+        </Grid>
+
+        <Grid item xs={12} lg={6}>
+          <Card sx={{ p: 2.5, height: '100%' }}>
+            <Typography variant="h6" fontWeight={700} sx={{ mb: 2 }}>Career Skill-Gap Frequency</Typography>
+            {(analytics?.skill_gaps?.length || 0) > 0 ? (
+              <Box sx={{ height: 240 }}>
+                <Bar data={gapBarData} options={{ indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, ticks: { precision: 0 } } } }} />
+              </Box>
+            ) : (
+              <EmptyBox message="Skill gaps across your recommended occupations appear after an AI resume analysis." />
+            )}
+          </Card>
+        </Grid>
+
+        <Grid item xs={12} lg={7}>
+          <Card sx={{ p: 2.5, height: '100%' }}>
+            <Typography variant="h6" fontWeight={700} sx={{ mb: 2 }}>JD Match Score History</Typography>
+            {(analytics?.score_history?.length || 0) > 0 ? (
+              <Box sx={{ height: 240 }}>
+                <Line data={scoreHistoryData} options={{ responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 100 } } }} />
+              </Box>
+            ) : (
+              <EmptyBox message="No JD match analyses yet." label="Run JD Analysis" onClick={() => navigate('/analysis')} />
             )}
           </Card>
         </Grid>
 
         <Grid item xs={12} lg={5}>
           <Card sx={{ p: 2.5, height: '100%' }}>
-            <Typography variant="h6" fontWeight={700} sx={{ mb: 2 }}>Skills Distribution by Category</Typography>
-            {hasSkills ? (
-              <Box sx={{ height: 270, display: 'flex', justifyContent: 'center' }}>
-                <Doughnut
-                  data={skillsDistData}
-                  options={{
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { position: 'bottom' } },
-                  }}
-                />
+            <Typography variant="h6" fontWeight={700} sx={{ mb: 2 }}>Skills Distribution</Typography>
+            {(analytics?.skills_distribution?.length || 0) > 0 ? (
+              <Box sx={{ height: 240 }}>
+                <Doughnut data={skillsDistData} options={{ responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }} />
               </Box>
             ) : (
-              <EmptyChartState message="Upload a resume to visualize your extracted skill categories." actionLabel="Upload Resume" onAction={() => navigate('/resumes')} />
-            )}
-          </Card>
-        </Grid>
-
-        <Grid item xs={12} lg={6}>
-          <Card sx={{ p: 2.5, height: '100%' }}>
-            <Typography variant="h6" fontWeight={700} sx={{ mb: 2 }}>Matched vs. Missing Skills</Typography>
-            {hasAnalyses ? (
-              <Box sx={{ height: 250 }}>
-                <Bar
-                  data={matchedMissingData}
-                  options={{
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { position: 'top' } },
-                    scales: { y: { beginAtZero: true, ticks: { precision: 0 } } },
-                  }}
-                />
-              </Box>
-            ) : (
-              <EmptyChartState message="Skill comparison appears after your first job analysis." />
-            )}
-          </Card>
-        </Grid>
-
-        <Grid item xs={12} lg={6}>
-          <Card sx={{ p: 2.5, height: '100%' }}>
-            <Typography variant="h6" fontWeight={700} sx={{ mb: 2 }}>Analysis Activity</Typography>
-            {hasAnalyses ? (
-              <Box sx={{ height: 250 }}>
-                <Bar
-                  data={activityData}
-                  options={{
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { display: false } },
-                    scales: { y: { beginAtZero: true, ticks: { precision: 0 } } },
-                  }}
-                />
-              </Box>
-            ) : (
-              <EmptyChartState message="Activity timeline will populate as you run analyses." />
+              <EmptyBox message="Upload a resume to see your skill category breakdown." />
             )}
           </Card>
         </Grid>
       </Grid>
 
-      {/* Recent Resumes & Analyses */}
+      {/* Activity Feed & Recently Analyzed Resumes */}
       <Grid container spacing={2.5}>
         <Grid item xs={12} md={6}>
           <Card sx={{ p: 2.5 }}>
-            <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
-              <Typography variant="h6" fontWeight={700}>Recent Resume Uploads</Typography>
-              <Button size="small" onClick={() => navigate('/resumes')}>View All</Button>
+            <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 1.5 }}>
+              <Typography variant="h6" fontWeight={700}>Recent AI Analyses</Typography>
+              <Button size="small" onClick={() => navigate('/resumes')}>Resume History</Button>
             </Stack>
-            {(activity?.recent_resumes?.length || 0) === 0 ? (
-              <Typography variant="body2" color="text.secondary">No resumes uploaded yet.</Typography>
+            {(activity?.recent_ai_analyses?.length || 0) === 0 ? (
+              <Typography variant="body2" color="text.secondary">No AI resume analyses saved yet.</Typography>
             ) : (
               <Stack spacing={1.25}>
-                {activity.recent_resumes.map((r) => (
+                {activity.recent_ai_analyses.map((a) => (
                   <Stack
-                    key={r.id}
+                    key={a.id}
                     direction="row"
                     justifyContent="space-between"
                     alignItems="center"
-                    sx={{ p: 1.5, borderRadius: 2, border: '1px solid #E2E8F0' }}
+                    onClick={() => navigate(`/insights?analysisId=${a.id}`)}
+                    sx={{ p: 1.4, borderRadius: 2, border: '1px solid #E2E8F0', cursor: 'pointer', '&:hover': { bgcolor: '#F8FAFC' } }}
                   >
                     <Box sx={{ minWidth: 0 }}>
-                      <Typography variant="body2" fontWeight={600} noWrap>{r.filename}</Typography>
+                      <Typography variant="body2" fontWeight={600} noWrap>{a.resume_filename}</Typography>
                       <Typography variant="caption" color="text.secondary">
-                        {r.file_type} · {r.skills_count} skill(s) extracted · {new Date(r.created_at).toLocaleDateString()}
+                        {a.esco_skills_count} ESCO skills · {new Date(a.created_at).toLocaleString()}
                       </Typography>
                     </Box>
-                    <Button size="small" onClick={() => navigate(`/analysis?resumeId=${r.id}`)}>Analyze</Button>
+                    <Chip label={a.predicted_category || 'N/A'} size="small" color="primary" />
                   </Stack>
                 ))}
               </Stack>
@@ -421,44 +376,17 @@ export default function DashboardPage() {
 
         <Grid item xs={12} md={6}>
           <Card sx={{ p: 2.5 }}>
-            <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
-              <Typography variant="h6" fontWeight={700}>Recent Job Analyses</Typography>
-              <Button size="small" onClick={() => navigate('/analysis')}>New</Button>
-            </Stack>
-            {(activity?.recent_analyses?.length || 0) === 0 ? (
-              <Typography variant="body2" color="text.secondary">No analyses completed yet.</Typography>
+            <Typography variant="h6" fontWeight={700} sx={{ mb: 1.5 }}>Recent Activity Log</Typography>
+            {(overview?.recent_activities?.length || 0) === 0 ? (
+              <Typography variant="body2" color="text.secondary">No recent activities recorded yet.</Typography>
             ) : (
-              <Stack spacing={1.25}>
-                {activity.recent_analyses.map((a) => (
-                  <Stack
-                    key={a.id}
-                    direction="row"
-                    justifyContent="space-between"
-                    alignItems="center"
-                    onClick={() => navigate(`/analysis/${a.id}`)}
-                    sx={{
-                      p: 1.5,
-                      borderRadius: 2,
-                      border: '1px solid #E2E8F0',
-                      cursor: 'pointer',
-                      '&:hover': { bgcolor: '#F8FAFC', borderColor: 'primary.light' },
-                    }}
-                  >
-                    <Box sx={{ minWidth: 0 }}>
-                      <Typography variant="body2" fontWeight={600} noWrap>{a.job_title}</Typography>
-                      <Typography variant="caption" color="text.secondary" noWrap display="block">
-                        {a.company_name || 'Company unspecified'} · {a.resume_filename} · {new Date(a.created_at).toLocaleDateString()}
-                      </Typography>
-                    </Box>
-                    <Chip
-                      label={`${a.overall_score.toFixed(1)}%`}
-                      size="small"
-                      sx={{
-                        fontWeight: 700,
-                        color: '#fff',
-                        bgcolor: getScoreColor(a.overall_score),
-                      }}
-                    />
+              <Stack spacing={1}>
+                {overview.recent_activities.map((act) => (
+                  <Stack key={act.id} direction="row" justifyContent="space-between" alignItems="center" sx={{ p: 1.15, borderRadius: 2, bgcolor: '#F8FAFC' }}>
+                    <Typography variant="body2" sx={{ pr: 1 }}>{act.activity_description}</Typography>
+                    <Typography variant="caption" color="text.secondary" sx={{ whiteSpace: 'nowrap' }}>
+                      {new Date(act.created_at).toLocaleDateString()}
+                    </Typography>
                   </Stack>
                 ))}
               </Stack>
@@ -470,30 +398,11 @@ export default function DashboardPage() {
   );
 }
 
-function EmptyChartState({ message, actionLabel, onAction }) {
+function EmptyBox({ message, label, onClick }) {
   return (
-    <Box
-      sx={{
-        height: 230,
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        textAlign: 'center',
-        bgcolor: '#F8FAFC',
-        borderRadius: 3,
-        border: '1px dashed #CBD5E1',
-        px: 3,
-      }}
-    >
-      <Typography variant="body2" color="text.secondary" sx={{ mb: actionLabel ? 2 : 0 }}>
-        {message}
-      </Typography>
-      {actionLabel && (
-        <Button size="small" variant="outlined" onClick={onAction}>
-          {actionLabel}
-        </Button>
-      )}
+    <Box sx={{ p: 3, textAlign: 'center', bgcolor: '#F8FAFC', borderRadius: 3, border: '1px dashed #CBD5E1', minHeight: 160, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+      <Typography variant="body2" color="text.secondary" sx={{ mb: label ? 1.5 : 0 }}>{message}</Typography>
+      {label && <Button size="small" variant="outlined" onClick={onClick}>{label}</Button>}
     </Box>
   );
 }

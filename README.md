@@ -52,23 +52,31 @@ If any component is unavailable (e.g., no SentenceTransformer model loaded or no
 
 ---
 
-## 4. Database Schema
+## 4. Database Schema (SQLite Local / PostgreSQL Production)
 
-- `users`: profile, bcrypt `hashed_password`, persisted `email_notifications` & `learning_preferences` JSON, hashed password reset tokens
-- `resumes`: metadata, `raw_text`, parsed `personal_information`, `extracted_skills`, `extracted_education`, `extracted_experience`, `extracted_projects`, `extracted_certifications`
-- `job_descriptions`: title, company, description, `required_skills`, `required_experience`, `required_education`, `additional_requirements`
-- `analyses`: overall score, individual component scores, availability flags, `weights_used`, `scoring_note`, matched/missing/additional skills, keyword/experience/education details, `ats_score`, `ats_feedback`
-- `recommendations`: skill resource metadata (unverified price/duration/rating stored as `NULL`), `phase`, `relevance_score`
-- `learning_progress`: per-user status (`not_started` / `in_progress` / `completed`) and `progress_percentage`
-- `chat_messages`: persisted per-user advisor messages and `source_type` (`user`, `gemini`, `openai`, or `rule_based_fallback`)
+Database file (local default): `backend/skillmatch.db` (auto-initialized on startup, no paid cloud DB required).
+
+- `users`: profile, bcrypt `hashed_password`, `profile_picture`, `onboarding_completed`, `terms_accepted_at`, `last_login`, hashed password reset tokens
+- `user_profiles`: `phone`, `location`, `professional_summary`, `education`, `college`, `degree`, `specialization`, `graduation_year`, `experience_level`, `technical_skills`, `preferred_roles`, `career_interests`, `linkedin_url`, `github_url`, `portfolio_url`
+- `user_preferences`: `preferred_job_roles`, `preferred_locations`, `preferred_work_mode`, `career_interests`, `notification_preferences`
+- `resumes`: metadata, SHA-256 `content_hash` (duplicate upload notice), `processing_status`, `raw_text`, parsed contact/skills/education/experience/projects/certifications
+- `resume_analyses`: persistent AI classification results (`predicted_category`, `confidence`, `top_predictions`), curated + ESCO skills, recommended occupations, identified skill gaps, `model_version`
+- `saved_occupations`: per-user bookmarked ESCO occupations with required skills
+- `activity_history`: per-user audit/activity feed (`register`, `login`, `logout`, `resume_upload`, `resume_analysis`, `profile_update`, `save_occupation`, etc.)
+- `job_descriptions`, `analyses`, `recommendations`, `learning_progress`, `chat_messages`
 
 ---
 
 ## 5. API Endpoints
 
-- **Auth:** `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`, `PUT /api/auth/profile`, `PUT /api/auth/settings`, `POST /api/auth/change-password`, `POST /api/auth/forgot-password`, `POST /api/auth/reset-password`
-- **Resumes:** `POST /api/resume/upload`, `GET /api/resume/`, `GET /api/resume/{resume_id}`, `DELETE /api/resume/{resume_id}`, `POST /api/resume/{resume_id}/reprocess`
-- **Analysis:** `POST /api/analysis/analyze`, `GET /api/analysis/`, `GET /api/analysis/{analysis_id}`, `DELETE /api/analysis/{analysis_id}`
+- **Auth:** `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me`, `PUT /api/auth/profile`, `PUT /api/auth/settings`, `POST /api/auth/change-password`, `POST /api/auth/forgot-password`, `POST /api/auth/reset-password`
+- **Profile & Personalization:** `GET /api/profile`, `PUT /api/profile`, `POST /api/profile/onboarding`, `PUT /api/profile/preferences`, `POST /api/profile/avatar`, `GET /api/profile/avatar/{filename}`, `GET /api/profile/activity`, `GET /api/profile/export-data`
+- **Account Management:** `PUT /api/account/password`, `PUT /api/account/email`, `DELETE /api/account`
+- **Resumes:** `POST /api/resume/upload` (alias `/api/resumes/upload`), `GET /api/resume/` (`/api/resumes`), `GET /api/resume/{id}`, `GET /api/resume/{id}/download`, `DELETE /api/resume/{id}`, `POST /api/resume/{id}/reprocess`, `POST /api/resumes/{id}/analyze`
+- **Persistent AI Analyses:** `GET /api/analyses`, `GET /api/analyses/{id}`, `DELETE /api/analyses/{id}`
+- **AI Intelligence & ESCO:** `GET /api/intelligence/status`, `GET /api/intelligence/model-metrics`, `POST /api/intelligence/classify`, `POST /api/intelligence/analyze-resume/{resume_id}`, `GET /api/intelligence/esco/skills`, `GET /api/intelligence/esco/occupations`, `GET /api/intelligence/esco/occupations/{occ_id}`, `GET /api/intelligence/esco/categories`
+- **Career & Saved Occupations:** `GET /api/career/recommendations`, `GET /api/career/occupations`, `POST /api/career/saved`, `GET /api/career/saved`, `DELETE /api/career/saved/{id}`
+- **JD Matching Analysis:** `POST /api/analysis/analyze`, `GET /api/analysis/`, `GET /api/analysis/{analysis_id}`, `DELETE /api/analysis/{analysis_id}`
 - **Recommendations:** `GET /api/recommendations/`, `GET /api/recommendations/roadmap`, `GET /api/recommendations/{skill_name}`, `POST /api/recommendations/generate`, `POST /api/recommendations/{recommendation_id}/progress`
 - **Chat:** `GET /api/chat/status`, `POST /api/chat/message`, `GET /api/chat/history`, `DELETE /api/chat/history`
 - **Dashboard:** `GET /api/dashboard/overview`, `GET /api/dashboard/analytics`, `GET /api/dashboard/recent-activity`

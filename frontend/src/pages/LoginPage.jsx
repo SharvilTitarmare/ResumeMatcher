@@ -4,13 +4,17 @@ import {
   Box,
   Button,
   Card,
+  Checkbox,
   Container,
+  FormControlLabel,
+  IconButton,
+  InputAdornment,
   Link,
   Stack,
   TextField,
   Typography,
 } from '@mui/material';
-import { Sparkles } from 'lucide-react';
+import { Eye, EyeOff, Sparkles } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { Link as RouterLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -24,6 +28,8 @@ export default function LoginPage() {
   const location = useLocation();
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [showPw, setShowPw] = useState(false);
+  const [rememberMe, setRememberMe] = useState(false);
 
   const {
     register,
@@ -35,8 +41,8 @@ export default function LoginPage() {
     setError('');
     setSubmitting(true);
     try {
-      await login(values.email, values.password);
-      showToast('Welcome back to SkillMatch!', 'success');
+      await login(values.email.trim(), values.password, rememberMe);
+      showToast('Welcome back to SkillMatch AI!', 'success');
       const target = location.state?.from?.pathname || '/dashboard';
       navigate(target, { replace: true });
     } catch (err) {
@@ -68,7 +74,7 @@ export default function LoginPage() {
             Sign in to Skill<span style={{ color: '#6D28D9' }}>Match</span>
           </Typography>
           <Typography variant="body2" color="text.secondary">
-            Continue analyzing resumes and tracking your career growth
+            Access your saved resumes, skills, and personalized career insights
           </Typography>
         </Stack>
 
@@ -90,18 +96,37 @@ export default function LoginPage() {
               />
               <TextField
                 label="Password"
-                type="password"
+                type={showPw ? 'text' : 'password'}
                 fullWidth
                 autoComplete="current-password"
                 error={Boolean(errors.password)}
                 helperText={errors.password?.message}
+                InputProps={{
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      <IconButton onClick={() => setShowPw((v) => !v)} edge="end" aria-label="toggle password visibility">
+                        {showPw ? <EyeOff size={18} /> : <Eye size={18} />}
+                      </IconButton>
+                    </InputAdornment>
+                  ),
+                }}
                 {...register('password', { required: 'Password is required.' })}
               />
-              <Box sx={{ textAlign: 'right', mt: -1 }}>
+              <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mt: -0.5 }}>
+                <FormControlLabel
+                  control={
+                    <Checkbox
+                      size="small"
+                      checked={rememberMe}
+                      onChange={(e) => setRememberMe(e.target.checked)}
+                    />
+                  }
+                  label={<Typography variant="body2" color="text.secondary">Remember me</Typography>}
+                />
                 <Link component={RouterLink} to="/forgot-password" variant="body2" fontWeight={500}>
                   Forgot password?
                 </Link>
-              </Box>
+              </Stack>
               <Button type="submit" variant="contained" size="large" fullWidth disabled={submitting}>
                 {submitting ? 'Signing in...' : 'Sign In'}
               </Button>

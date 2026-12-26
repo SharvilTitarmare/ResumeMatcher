@@ -18,10 +18,11 @@ import {
   Tooltip,
   Typography,
 } from '@mui/material';
-import { BrainCircuit, Eye, FileText, RefreshCw, ScanSearch, Trash2, UploadCloud } from 'lucide-react';
+import { BrainCircuit, Download, Eye, FileText, RefreshCw, ScanSearch, Trash2, UploadCloud } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useToast } from '../context/ToastContext';
 import { extractErrorMessage } from '../services/api';
+import { intelligenceService } from '../services/intelligenceService';
 import { resumeService } from '../services/resumeService';
 
 const ALLOWED_EXTS = ['.pdf', '.docx', '.txt'];
@@ -33,11 +34,13 @@ export default function ResumePage() {
   const fileInputRef = useRef(null);
 
   const [resumes, setResumes] = useState([]);
+  const [aiHistory, setAiHistory] = useState([]);
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
   const [uploadPct, setUploadPct] = useState(0);
   const [dragActive, setDragActive] = useState(false);
   const [error, setError] = useState('');
+  const [dupWarning, setDupWarning] = useState('');
   const [selectedResume, setSelectedResume] = useState(null);
   const [previewOpen, setPreviewOpen] = useState(false);
   const [reprocessingId, setReprocessingId] = useState(null);
@@ -45,8 +48,9 @@ export default function ResumePage() {
   const fetchResumes = useCallback(async () => {
     setLoading(true);
     try {
-      const data = await resumeService.list();
+      const [data, hist] = await Promise.all([resumeService.list(), intelligenceService.listAnalyses()]);
       setResumes(data);
+      setAiHistory(hist);
     } catch (err) {
       setError(extractErrorMessage(err, 'Unable to load resumes.'));
     } finally {
@@ -76,6 +80,7 @@ export default function ResumePage() {
       const created = await resumeService.upload(file, (evt) => {
         if (evt.total) setUploadPct(Math.round((evt.loaded * 100) / evt.total));
       });
+      setDupWarning(created.duplicate_warning || '');
       showToast(`Uploaded and parsed "${created.filename}" (${created.extracted_skills.length} skills found).`, 'success');
       await fetchResumes();
     } catch (err) {
@@ -141,6 +146,7 @@ export default function ResumePage() {
       </Typography>
 
       {error && <Alert severity="error" sx={{ mb: 2.5 }} onClose={() => setError('')}>{error}</Alert>}
+      {dupWarning && <Alert severity="warning" sx={{ mb: 2.5 }} onClose={() => setDupWarning('')}>{dupWarning}</Alert>}
 
       {/* Drop Zone */}
       <Card
@@ -274,6 +280,11 @@ export default function ResumePage() {
                         {reprocessingId === r.id ? <CircularProgress size={16} /> : <RefreshCw size={18} />}
                       </IconButton>
                     </Tooltip>
+                    <Tooltip title="Download original file">
+                      <IconButton size="small" onClick={() => resumeService.download(r.id, r.filename).catch((err) => showToast(extractErrorMessage(err), 'error'))}>
+                        <Download size={18} />
+                      </IconButton>
+                    </Tooltip>
                     <Tooltip title="Delete resume">
                       <IconButton size="small" color="error" onClick={() => handleDelete(r.id, r.filename)}>
                         <Trash2 size={18} />
@@ -303,6 +314,52 @@ export default function ResumePage() {
             </Grid>
           ))}
         </Grid>
+      )}
+
+      {/* Persisted AI Analysis History */}
+      <Typography variant="h6" fontWeight={700} sx={{ mt: 4, mb: 2 }}>
+        Saved AI Analysis Reports ({aiHistory.length})
+      </Typography>
+      {aiHistory.length === 0 ? (
+        <Card sx={{ p: 3, textAlign: 'center' }}>
+          <Typography variant="body2" color="text.secondary">
+            No saved AI resume analysis reports yet. Click &ldquo;AI Insights&rdquo; on any resume above to run and save an analysis.
+          </Typography>
+        </Card>
+      ) : (
+        <Stack spacing={1.25} sx={{ mb: 3 }}>
+          {aiHistory.map((a) => (
+            <Card key={a.id} sx={{ p: 2, cursor: 'pointer', '&:hover': { borderColor: 'primary.light' } }} onClick={() => navigate(`/insights?analysisId=${a.id}`)}>
+              <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ sm: 'center' }} spacing={1}>
+                <Box>
+                  <Typography variant="subtitle2" fontWeight={700}>{a.resume_filename}</Typography>
+                  <Typography variant="caption" color="text.secondary">
+                    {a.esco_skills_count} ESCO skills · {a.occupations_count} occupations · {a.skill_gaps_count} gaps · {new Date(a.created_at).toLocaleString()}
+                  </Typography>
+                </Box>
+                <Stack direction="row" spacing={1} alignItems="center">
+                  <Chip label={`${a.predicted_category || 'N/A'} (${a.confidence_pct ?? 0}%)`} size="small" color="primary" />
+                  <Button
+                    size="small"
+                    color="error"
+                    onClick={async (e) => {
+                      e.stopPropagation();
+                      try {
+                        await intelligenceService.deleteAnalysis(a.id);
+                        setAiHistory((prev) => prev.filter((x) => x.id !== a.id));
+                        showToast('Analysis report deleted.', 'info');
+                      } catch (err) {
+                        showToast(extractErrorMessage(err), 'error');
+                      }
+                    }}
+                  >
+                    Delete
+                  </Button>
+                </Stack>
+              </Stack>
+            </Card>
+          ))}
+        </Stack>
       )}
 
       {/* Preview Dialog */}

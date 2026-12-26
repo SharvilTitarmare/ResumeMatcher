@@ -5,6 +5,7 @@ const TOKEN_KEY = 'skillmatch_token';
 
 const api = axios.create({
   baseURL: API_BASE_URL,
+  withCredentials: true, // Send HttpOnly session cookie automatically
   headers: {
     'Content-Type': 'application/json',
   },
@@ -23,8 +24,8 @@ api.interceptors.response.use(
   (error) => {
     if (error.response?.status === 401) {
       const path = window.location.pathname;
-      const isAuthRoute = ['/login', '/register', '/forgot-password', '/reset-password', '/'].includes(path);
-      if (!isAuthRoute) {
+      const isPublic = ['/login', '/register', '/forgot-password', '/reset-password', '/'].includes(path);
+      if (!isPublic) {
         localStorage.removeItem(TOKEN_KEY);
         window.dispatchEvent(new Event('skillmatch:unauthorized'));
       }

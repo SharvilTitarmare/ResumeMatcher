@@ -27,13 +27,17 @@ class User(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     first_name = Column(String(100), nullable=False)
-    last_name = Column(String(100), nullable=False)
+    last_name = Column(String(100), nullable=False, default="")
     username = Column(String(80), unique=True, index=True, nullable=False)
     email = Column(String(255), unique=True, index=True, nullable=False)
     hashed_password = Column(String(255), nullable=False)
+    profile_picture = Column(String(500), nullable=True)  # stored filename inside uploads/avatars
     is_active = Column(Boolean, default=True, nullable=False)
+    onboarding_completed = Column(Boolean, default=False, nullable=False)
+    terms_accepted_at = Column(DateTime(timezone=True), nullable=True)
+    last_login = Column(DateTime(timezone=True), nullable=True)
 
-    # Persisted user preferences/settings
+    # Legacy/quick user preferences kept for backward compatibility
     email_notifications = Column(Boolean, default=True, nullable=False)
     learning_preferences = Column(
         JSON,
@@ -53,12 +57,69 @@ class User(Base):
     created_at = Column(DateTime(timezone=True), default=utcnow, nullable=False)
     updated_at = Column(DateTime(timezone=True), default=utcnow, onupdate=utcnow, nullable=False)
 
+    profile = relationship("UserProfile", back_populates="user", uselist=False, cascade="all, delete-orphan")
+    preferences = relationship("UserPreferences", back_populates="user", uselist=False, cascade="all, delete-orphan")
     resumes = relationship("Resume", back_populates="user", cascade="all, delete-orphan")
+    resume_analyses = relationship("ResumeAnalysis", back_populates="user", cascade="all, delete-orphan")
+    saved_occupations = relationship("SavedOccupation", back_populates="user", cascade="all, delete-orphan")
+    activities = relationship("ActivityHistory", back_populates="user", cascade="all, delete-orphan")
     job_descriptions = relationship("JobDescription", back_populates="user", cascade="all, delete-orphan")
     analyses = relationship("Analysis", back_populates="user", cascade="all, delete-orphan")
     recommendations = relationship("Recommendation", back_populates="user", cascade="all, delete-orphan")
     learning_progress = relationship("LearningProgress", back_populates="user", cascade="all, delete-orphan")
     chat_messages = relationship("ChatMessage", back_populates="user", cascade="all, delete-orphan")
+
+    @property
+    def full_name(self) -> str:
+        return f"{self.first_name} {self.last_name}".strip() or self.username
+
+
+class UserProfile(Base):
+    __tablename__ = "user_profiles"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), unique=True, nullable=False, index=True)
+    phone = Column(String(40), nullable=True, default="")
+    location = Column(String(160), nullable=True, default="")
+    professional_summary = Column(Text, nullable=True, default="")
+    education = Column(String(200), nullable=True, default="")
+    college = Column(String(250), nullable=True, default="")
+    degree = Column(String(200), nullable=True, default="")
+    specialization = Column(String(200), nullable=True, default="")
+    graduation_year = Column(Integer, nullable=True)
+    experience_level = Column(String(80), nullable=True, default="")  # e.g., Student/Fresher, Entry-level, Mid-level, Senior
+    technical_skills = Column(JSON, default=list, nullable=False)
+    preferred_roles = Column(JSON, default=list, nullable=False)
+    career_interests = Column(JSON, default=list, nullable=False)
+    linkedin_url = Column(String(300), nullable=True, default="")
+    github_url = Column(String(300), nullable=True, default="")
+    portfolio_url = Column(String(300), nullable=True, default="")
+    updated_at = Column(DateTime(timezone=True), default=utcnow, onupdate=utcnow, nullable=False)
+
+    user = relationship("User", back_populates="profile")
+
+
+class UserPreferences(Base):
+    __tablename__ = "user_preferences"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), unique=True, nullable=False, index=True)
+    preferred_job_roles = Column(JSON, default=list, nullable=False)
+    preferred_locations = Column(JSON, default=list, nullable=False)
+    preferred_work_mode = Column(String(40), nullable=True, default="hybrid")  # remote | hybrid | onsite | any
+    career_interests = Column(JSON, default=list, nullable=False)
+    notification_preferences = Column(
+        JSON,
+        default=lambda: {
+            "email_updates": True,
+            "analysis_alerts": True,
+            "skill_gap_reminders": False,
+        },
+        nullable=False,
+    )
+    updated_at = Column(DateTime(timezone=True), default=utcnow, onupdate=utcnow, nullable=False)
+
+    user = relationship("User", back_populates="preferences")
 
 
 class Resume(Base):
@@ -71,6 +132,8 @@ class Resume(Base):
     file_type = Column(String(20), nullable=False)
     file_size = Column(Integer, nullable=False, default=0)
     file_path = Column(String(500), nullable=False)
+    content_hash = Column(String(64), nullable=True, index=True)  # SHA-256 for duplicate detection
+    processing_status = Column(String(40), nullable=False, default="completed")
     raw_text = Column(Text, nullable=False, default="")
 
     personal_information = Column(JSON, default=dict, nullable=False)
@@ -85,6 +148,64 @@ class Resume(Base):
 
     user = relationship("User", back_populates="resumes")
     analyses = relationship("Analysis", back_populates="resume", cascade="all, delete-orphan")
+    resume_analyses = relationship("ResumeAnalysis", back_populates="resume", cascade="all, delete-orphan")
+
+
+class ResumeAnalysis(Base):
+    """Persistent AI/ML resume classification + ESCO skill extraction + occupation recommendations."""
+
+    __tablename__ = "resume_analyses"
+    __table_args__ = (Index("ix_resume_analyses_user_created", "user_id", "created_at"),)
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    resume_id = Column(Integer, ForeignKey("resumes.id", ondelete="CASCADE"), nullable=False, index=True)
+    predicted_category = Column(String(120), nullable=True)
+    confidence = Column(Float, nullable=True)
+    top_predictions = Column(JSON, default=list, nullable=False)
+    extracted_skills = Column(JSON, default=list, nullable=False)  # curated SkillMatch skills
+    esco_skills = Column(JSON, default=list, nullable=False)       # standardized ESCO skills
+    education_details = Column(JSON, default=list, nullable=False)
+    experience_details = Column(JSON, default=list, nullable=False)
+    recommended_occupations = Column(JSON, default=list, nullable=False)
+    identified_skill_gaps = Column(JSON, default=list, nullable=False)
+    analysis_results = Column(JSON, default=dict, nullable=False)  # full snapshot payload
+    model_version = Column(String(120), nullable=True)
+    created_at = Column(DateTime(timezone=True), default=utcnow, nullable=False)
+
+    user = relationship("User", back_populates="resume_analyses")
+    resume = relationship("Resume", back_populates="resume_analyses")
+
+
+class SavedOccupation(Base):
+    __tablename__ = "saved_occupations"
+    __table_args__ = (
+        UniqueConstraint("user_id", "esco_occupation_id", name="uq_user_saved_occupation"),
+    )
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    occupation_name = Column(String(250), nullable=False)
+    esco_occupation_id = Column(String(120), nullable=False, index=True)
+    isco_group = Column(String(40), nullable=True, default="")
+    description = Column(Text, nullable=True, default="")
+    required_skills = Column(JSON, default=list, nullable=False)
+    saved_at = Column(DateTime(timezone=True), default=utcnow, nullable=False)
+
+    user = relationship("User", back_populates="saved_occupations")
+
+
+class ActivityHistory(Base):
+    __tablename__ = "activity_history"
+    __table_args__ = (Index("ix_activity_user_created", "user_id", "created_at"),)
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    activity_type = Column(String(80), nullable=False, index=True)
+    activity_description = Column(String(500), nullable=False)
+    created_at = Column(DateTime(timezone=True), default=utcnow, nullable=False)
+
+    user = relationship("User", back_populates="activities")
 
 
 class JobDescription(Base):
@@ -159,9 +280,8 @@ class Recommendation(Base):
     course_title = Column(String(300), nullable=False)
     provider = Column(String(120), nullable=False)
     course_url = Column(String(1000), nullable=False)
-    resource_type = Column(String(60), nullable=False, default="search")  # "official_docs" | "platform_search" | "course"
+    resource_type = Column(String(60), nullable=False, default="search")
     description = Column(Text, nullable=False, default="")
-    # Only populated when verified from an API; left None otherwise (never fabricated)
     verified_price = Column(String(60), nullable=True)
     verified_duration = Column(String(80), nullable=True)
     verified_rating = Column(Float, nullable=True)
@@ -187,7 +307,7 @@ class LearningProgress(Base):
     recommendation_id = Column(
         Integer, ForeignKey("recommendations.id", ondelete="CASCADE"), nullable=False, index=True
     )
-    status = Column(String(40), nullable=False, default="not_started")  # not_started | in_progress | completed
+    status = Column(String(40), nullable=False, default="not_started")
     progress_percentage = Column(Integer, nullable=False, default=0)
     started_at = Column(DateTime(timezone=True), nullable=True)
     completed_at = Column(DateTime(timezone=True), nullable=True)
@@ -203,9 +323,9 @@ class ChatMessage(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
-    role = Column(String(20), nullable=False)  # "user" | "assistant"
+    role = Column(String(20), nullable=False)
     message = Column(Text, nullable=False)
-    source_type = Column(String(40), nullable=False, default="user")  # "user" | "gemini" | "openai" | "rule_based_fallback"
+    source_type = Column(String(40), nullable=False, default="user")
     created_at = Column(DateTime(timezone=True), default=utcnow, nullable=False)
 
     user = relationship("User", back_populates="chat_messages")

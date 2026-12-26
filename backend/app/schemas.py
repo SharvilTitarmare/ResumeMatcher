@@ -10,16 +10,20 @@ from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 # ---------------------------------------------------------------------------
 
 class UserRegister(BaseModel):
-    first_name: str = Field(..., min_length=1, max_length=100)
-    last_name: str = Field(..., min_length=1, max_length=100)
-    username: str = Field(..., min_length=3, max_length=80)
+    full_name: Optional[str] = Field(None, min_length=1, max_length=200)
+    first_name: Optional[str] = Field(None, min_length=1, max_length=100)
+    last_name: Optional[str] = Field(None, max_length=100)
+    username: Optional[str] = Field(None, min_length=3, max_length=80)
     email: EmailStr
     password: str = Field(..., min_length=8, max_length=128)
     confirm_password: str = Field(..., min_length=8, max_length=128)
+    terms_accepted: Optional[bool] = True
 
     @field_validator("username")
     @classmethod
-    def validate_username(cls, v: str) -> str:
+    def validate_username(cls, v: Optional[str]) -> Optional[str]:
+        if v is None:
+            return None
         v = v.strip()
         if not re.match(r"^[A-Za-z0-9_.-]+$", v):
             raise ValueError("Username may only contain letters, numbers, dots, underscores, and hyphens.")
@@ -34,23 +38,17 @@ class UserRegister(BaseModel):
             raise ValueError("Password must include at least one letter and one number.")
         return v
 
-    @field_validator("first_name", "last_name")
-    @classmethod
-    def strip_name(cls, v: str) -> str:
-        v = v.strip()
-        if not v:
-            raise ValueError("Name cannot be blank.")
-        return v
-
 
 class UserLogin(BaseModel):
     email: EmailStr
     password: str = Field(..., min_length=1)
+    remember_me: bool = False
 
 
 class UserProfileUpdate(BaseModel):
     first_name: Optional[str] = Field(None, min_length=1, max_length=100)
-    last_name: Optional[str] = Field(None, min_length=1, max_length=100)
+    last_name: Optional[str] = Field(None, max_length=100)
+    full_name: Optional[str] = Field(None, min_length=1, max_length=200)
     username: Optional[str] = Field(None, min_length=3, max_length=80)
     email: Optional[EmailStr] = None
 
@@ -63,6 +61,41 @@ class UserProfileUpdate(BaseModel):
         if not re.match(r"^[A-Za-z0-9_.-]+$", v):
             raise ValueError("Username may only contain letters, numbers, dots, underscores, and hyphens.")
         return v
+
+
+class FullProfileUpdate(BaseModel):
+    full_name: Optional[str] = Field(None, min_length=1, max_length=200)
+    first_name: Optional[str] = Field(None, min_length=1, max_length=100)
+    last_name: Optional[str] = Field(None, max_length=100)
+    phone: Optional[str] = Field(None, max_length=40)
+    location: Optional[str] = Field(None, max_length=160)
+    professional_summary: Optional[str] = Field(None, max_length=3000)
+    education: Optional[str] = Field(None, max_length=200)
+    college: Optional[str] = Field(None, max_length=250)
+    degree: Optional[str] = Field(None, max_length=200)
+    specialization: Optional[str] = Field(None, max_length=200)
+    graduation_year: Optional[int] = Field(None, ge=1950, le=2040)
+    experience_level: Optional[str] = Field(None, max_length=80)
+    technical_skills: Optional[List[str]] = None
+    preferred_roles: Optional[List[str]] = None
+    career_interests: Optional[List[str]] = None
+    linkedin_url: Optional[str] = Field(None, max_length=300)
+    github_url: Optional[str] = Field(None, max_length=300)
+    portfolio_url: Optional[str] = Field(None, max_length=300)
+
+
+class PreferencesUpdate(BaseModel):
+    preferred_job_roles: Optional[List[str]] = None
+    preferred_locations: Optional[List[str]] = None
+    preferred_work_mode: Optional[str] = Field(None, pattern="^(remote|hybrid|onsite|any)$")
+    career_interests: Optional[List[str]] = None
+    notification_preferences: Optional[Dict[str, Any]] = None
+
+
+class OnboardingRequest(FullProfileUpdate):
+    preferred_locations: Optional[List[str]] = None
+    preferred_work_mode: Optional[str] = Field(None, pattern="^(remote|hybrid|onsite|any)$")
+    skipped: bool = False
 
 
 class LearningPreferencesSchema(BaseModel):
@@ -92,6 +125,16 @@ class PasswordChangeRequest(BaseModel):
         return v
 
 
+class EmailChangeRequest(BaseModel):
+    new_email: EmailStr
+    current_password: str
+
+
+class AccountDeleteRequest(BaseModel):
+    password: str
+    confirm_text: str = Field(..., min_length=1)
+
+
 class ForgotPasswordRequest(BaseModel):
     email: EmailStr
 
@@ -115,9 +158,13 @@ class UserOut(BaseModel):
     id: int
     first_name: str
     last_name: str
+    full_name: str
     username: str
     email: str
+    profile_picture: Optional[str] = None
     is_active: bool
+    onboarding_completed: bool = False
+    last_login: Optional[datetime] = None
     email_notifications: bool
     learning_preferences: Dict[str, Any]
     created_at: datetime
@@ -132,6 +179,39 @@ class AuthResponse(BaseModel):
 
 
 # ---------------------------------------------------------------------------
+# Saved Occupations & Activity Schemas
+# ---------------------------------------------------------------------------
+
+class SaveOccupationRequest(BaseModel):
+    occupation_name: str = Field(..., min_length=1, max_length=250)
+    esco_occupation_id: str = Field(..., min_length=1, max_length=120)
+    isco_group: Optional[str] = ""
+    description: Optional[str] = ""
+    required_skills: List[Any] = Field(default_factory=list)
+
+
+class SavedOccupationOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    occupation_name: str
+    esco_occupation_id: str
+    isco_group: Optional[str]
+    description: Optional[str]
+    required_skills: List[Any]
+    saved_at: datetime
+
+
+class ActivityOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    activity_type: str
+    activity_description: str
+    created_at: datetime
+
+
+# ---------------------------------------------------------------------------
 # Resume Schemas
 # ---------------------------------------------------------------------------
 
@@ -142,6 +222,8 @@ class ResumeSummary(BaseModel):
     filename: str
     file_type: str
     file_size: int
+    processing_status: str = "completed"
+    content_hash: Optional[str] = None
     extracted_skills: List[Any]
     personal_information: Dict[str, Any]
     created_at: datetime
@@ -156,6 +238,8 @@ class ResumeDetail(BaseModel):
     filename: str
     file_type: str
     file_size: int
+    processing_status: str = "completed"
+    content_hash: Optional[str] = None
     raw_text: str
     personal_information: Dict[str, Any]
     extracted_skills: List[Any]
@@ -165,6 +249,7 @@ class ResumeDetail(BaseModel):
     extracted_certifications: List[Any]
     created_at: datetime
     updated_at: datetime
+    duplicate_warning: Optional[str] = None
 
 
 # ---------------------------------------------------------------------------

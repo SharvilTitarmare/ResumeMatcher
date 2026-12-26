@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Alert,
   Box,
@@ -66,6 +66,7 @@ export default function AIInsightsPage() {
   const [metrics, setMetrics] = useState(null);
   const [status, setStatus] = useState(null);
   const [error, setError] = useState('');
+  const initRanRef = useRef(false);
 
   const runAnalysis = useCallback(async (id) => {
     if (!id) return;
@@ -83,6 +84,8 @@ export default function AIInsightsPage() {
   }, [showToast]);
 
   useEffect(() => {
+    if (initRanRef.current) return;
+    initRanRef.current = true;
     async function init() {
       setLoading(true);
       try {
@@ -90,10 +93,17 @@ export default function AIInsightsPage() {
         setResumes(rList);
         setStatus(st);
         intelligenceService.modelMetrics().then(setMetrics).catch(() => {});
-        const initialId = params.get('resumeId') || (rList.length > 0 ? String(rList[0].id) : '');
-        setSelectedId(initialId);
-        if (initialId) {
-          await runAnalysis(initialId);
+        const savedAnalysisId = params.get('analysisId');
+        if (savedAnalysisId) {
+          const saved = await intelligenceService.getAnalysis(Number(savedAnalysisId));
+          setInsight(saved);
+          if (saved?.resume?.id) setSelectedId(String(saved.resume.id));
+        } else {
+          const initialId = params.get('resumeId') || (rList.length > 0 ? String(rList[0].id) : '');
+          setSelectedId(initialId);
+          if (initialId) {
+            await runAnalysis(initialId);
+          }
         }
       } catch (err) {
         setError(extractErrorMessage(err));

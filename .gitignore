@@ -5,3 +5,16 @@ __pycache__/
 .env
 dist/
 *.db
+
+# Raw datasets and private user uploads
+dataset/
+backend/uploads/*
+!backend/uploads/.gitkeep
+*.pyc
+.pytest_cache/
+ 
+dataset/ 
+backend/uploads/* 
+!backend/uploads/.gitkeep 
+*.pyc 
+.pytest_cache/

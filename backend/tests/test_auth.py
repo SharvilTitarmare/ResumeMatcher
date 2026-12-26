@@ -39,6 +39,8 @@ def test_login_valid_and_invalid_password(client):
 
 
 def test_jwt_verification_and_profile_settings_persistence(client, auth_headers):
+    # Clear HttpOnly cookie set during fixture registration so we truly test unauthenticated access
+    client.cookies.clear()
     # Missing/invalid token rejected
     assert client.get("/api/auth/me").status_code == 401
     assert client.get("/api/auth/me", headers={"Authorization": "Bearer invalid"}).status_code == 401

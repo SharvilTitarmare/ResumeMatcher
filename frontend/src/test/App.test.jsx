@@ -10,8 +10,9 @@ import theme from '../theme/theme';
 
 vi.mock('../services/authService', () => ({
   authService: {
-    me: vi.fn(),
+    me: vi.fn().mockRejectedValue(new Error('unauthenticated')),
     login: vi.fn(),
+    logout: vi.fn(),
     register: vi.fn(),
     updateProfile: vi.fn(),
     updateSettings: vi.fn(),
@@ -92,6 +93,7 @@ function renderAt(path = '/') {
 beforeEach(() => {
   localStorage.clear();
   vi.clearAllMocks();
+  authService.me.mockRejectedValue(new Error('unauthenticated'));
 });
 
 describe('SkillMatch Frontend', () => {
@@ -145,7 +147,7 @@ describe('SkillMatch Frontend', () => {
     renderAt('/login');
 
     await user.type(screen.getByLabelText(/Email Address/i), 'alice@example.com');
-    await user.type(screen.getByLabelText(/Password/i), 'StrongPass1');
+    await user.type(screen.getByLabelText(/^Password/i), 'StrongPass1');
     await user.click(screen.getByRole('button', { name: /Sign In/i }));
 
     await waitFor(() => {
@@ -154,6 +156,7 @@ describe('SkillMatch Frontend', () => {
     expect(authService.login).toHaveBeenCalledWith({
       email: 'alice@example.com',
       password: 'StrongPass1',
+      remember_me: false,
     });
   });
 
