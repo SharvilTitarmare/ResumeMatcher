@@ -4,6 +4,7 @@ import {
   Box,
   Button,
   Card,
+  Checkbox,
   Chip,
   CircularProgress,
   Dialog,
@@ -44,6 +45,10 @@ export default function ResumePage() {
   const [selectedResume, setSelectedResume] = useState(null);
   const [previewOpen, setPreviewOpen] = useState(false);
   const [reprocessingId, setReprocessingId] = useState(null);
+  const [compareIds, setCompareIds] = useState([]);
+  const [compareOpen, setCompareOpen] = useState(false);
+  const [compareData, setCompareData] = useState(null);
+  const [comparing, setComparing] = useState(false);
 
   const fetchResumes = useCallback(async () => {
     setLoading(true);
@@ -130,6 +135,40 @@ export default function ResumePage() {
       setResumes((prev) => prev.filter((r) => r.id !== id));
     } catch (err) {
       showToast(extractErrorMessage(err), 'error');
+    }
+  };
+
+  const toggleCompareId = (e, id) => {
+    e.stopPropagation();
+    setCompareIds((prev) => {
+      if (prev.includes(id)) return prev.filter((x) => x !== id);
+      if (prev.length >= 2) return [prev[1], id];
+      return [...prev, id];
+    });
+  };
+
+  const handleOpenCompare = async () => {
+    if (compareIds.length !== 2) return;
+    setComparing(true);
+    try {
+      const [a, b] = await Promise.all([
+        intelligenceService.getAnalysis(compareIds[0]),
+        intelligenceService.getAnalysis(compareIds[1]),
+      ]);
+      const skillsA = new Set((a.esco_skills || []).map((s) => s.label));
+      const skillsB = new Set((b.esco_skills || []).map((s) => s.label));
+      setCompareData({
+        a,
+        b,
+        shared: [...skillsA].filter((s) => skillsB.has(s)),
+        onlyA: [...skillsA].filter((s) => !skillsB.has(s)),
+        onlyB: [...skillsB].filter((s) => !skillsA.has(s)),
+      });
+      setCompareOpen(true);
+    } catch (err) {
+      showToast(extractErrorMessage(err), 'error');
+    } finally {
+      setComparing(false);
     }
   };
 
@@ -317,9 +356,21 @@ export default function ResumePage() {
       )}
 
       {/* Persisted AI Analysis History */}
-      <Typography variant="h6" fontWeight={700} sx={{ mt: 4, mb: 2 }}>
-        Saved AI Analysis Reports ({aiHistory.length})
-      </Typography>
+      <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mt: 4, mb: 2 }} flexWrap="wrap" useFlexGap>
+        <Typography variant="h6" fontWeight={700}>
+          Saved AI Analysis Reports ({aiHistory.length})
+        </Typography>
+        {aiHistory.length >= 2 && (
+          <Button
+            size="small"
+            variant="contained"
+            disabled={compareIds.length !== 2 || comparing}
+            onClick={handleOpenCompare}
+          >
+            {comparing ? 'Loading...' : `Compare Selected (${compareIds.length}/2)`}
+          </Button>
+        )}
+      </Stack>
       {aiHistory.length === 0 ? (
         <Card sx={{ p: 3, textAlign: 'center' }}>
           <Typography variant="body2" color="text.secondary">
@@ -331,12 +382,22 @@ export default function ResumePage() {
           {aiHistory.map((a) => (
             <Card key={a.id} sx={{ p: 2, cursor: 'pointer', '&:hover': { borderColor: 'primary.light' } }} onClick={() => navigate(`/insights?analysisId=${a.id}`)}>
               <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ sm: 'center' }} spacing={1}>
-                <Box>
-                  <Typography variant="subtitle2" fontWeight={700}>{a.resume_filename}</Typography>
-                  <Typography variant="caption" color="text.secondary">
-                    {a.esco_skills_count} ESCO skills · {a.occupations_count} occupations · {a.skill_gaps_count} gaps · {new Date(a.created_at).toLocaleString()}
-                  </Typography>
-                </Box>
+                <Stack direction="row" spacing={1} alignItems="center">
+                  {aiHistory.length >= 2 && (
+                    <Checkbox
+                      size="small"
+                      checked={compareIds.includes(a.id)}
+                      onClick={(e) => toggleCompareId(e, a.id)}
+                      inputProps={{ 'aria-label': `Select analysis ${a.id} to compare` }}
+                    />
+                  )}
+                  <Box>
+                    <Typography variant="subtitle2" fontWeight={700}>{a.resume_filename}</Typography>
+                    <Typography variant="caption" color="text.secondary">
+                      {a.esco_skills_count} ESCO skills · {a.occupations_count} occupations · {a.skill_gaps_count} gaps · {new Date(a.created_at).toLocaleString()}
+                    </Typography>
+                  </Box>
+                </Stack>
                 <Stack direction="row" spacing={1} alignItems="center">
                   <Chip label={`${a.predicted_category || 'N/A'} (${a.confidence_pct ?? 0}%)`} size="small" color="primary" />
                   <Button
@@ -361,6 +422,66 @@ export default function ResumePage() {
           ))}
         </Stack>
       )}
+
+      {/* Compare Analyses Dialog */}
+      <Dialog open={compareOpen} onClose={() => setCompareOpen(false)} maxWidth="md" fullWidth>
+        <DialogTitle sx={{ fontWeight: 700 }}>Side-by-Side AI Analysis Comparison</DialogTitle>
+        <DialogContent dividers>
+          {compareData && (
+            <Stack spacing={2.5}>
+              <Grid container spacing={2}>
+                {[compareData.a, compareData.b].map((rep, i) => (
+                  <Grid item xs={12} sm={6} key={i}>
+                    <Card variant="outlined" sx={{ p: 2 }}>
+                      <Typography variant="caption" color="text.secondary" fontWeight={700}>
+                        REPORT #{rep.analysis_id} · {rep.resume?.filename}
+                      </Typography>
+                      <Typography variant="h6" fontWeight={800} color="primary.main" sx={{ mt: 0.5 }}>
+                        {rep.classification?.category_display || 'N/A'}
+                      </Typography>
+                      <Typography variant="body2" color="text.secondary">
+                        Confidence: {rep.classification?.confidence_pct ?? 0}% · ESCO Skills: {rep.esco_skills?.length || 0}
+                      </Typography>
+                      <Typography variant="caption" color="text.secondary" display="block" sx={{ mt: 0.75 }}>
+                        Top ESCO role: {rep.occupation_recommendations?.[0]?.label || 'N/A'}
+                      </Typography>
+                    </Card>
+                  </Grid>
+                ))}
+              </Grid>
+              <Box>
+                <Typography variant="subtitle2" fontWeight={700} color="success.dark" sx={{ mb: 0.75 }}>
+                  Shared ESCO Skills ({compareData.shared.length})
+                </Typography>
+                <Stack direction="row" spacing={0.6} flexWrap="wrap" useFlexGap>
+                  {compareData.shared.length === 0 ? <Typography variant="caption" color="text.secondary">None</Typography> : compareData.shared.map((s) => <Chip key={s} label={s} size="small" color="success" variant="outlined" />)}
+                </Stack>
+              </Box>
+              <Grid container spacing={2}>
+                <Grid item xs={12} sm={6}>
+                  <Typography variant="subtitle2" fontWeight={700} color="primary.main" sx={{ mb: 0.75 }}>
+                    Only in Report #{compareData.a.analysis_id} ({compareData.onlyA.length})
+                  </Typography>
+                  <Stack direction="row" spacing={0.6} flexWrap="wrap" useFlexGap>
+                    {compareData.onlyA.length === 0 ? <Typography variant="caption" color="text.secondary">None</Typography> : compareData.onlyA.map((s) => <Chip key={s} label={s} size="small" />)}
+                  </Stack>
+                </Grid>
+                <Grid item xs={12} sm={6}>
+                  <Typography variant="subtitle2" fontWeight={700} color="secondary.main" sx={{ mb: 0.75 }}>
+                    Only in Report #{compareData.b.analysis_id} ({compareData.onlyB.length})
+                  </Typography>
+                  <Stack direction="row" spacing={0.6} flexWrap="wrap" useFlexGap>
+                    {compareData.onlyB.length === 0 ? <Typography variant="caption" color="text.secondary">None</Typography> : compareData.onlyB.map((s) => <Chip key={s} label={s} size="small" />)}
+                  </Stack>
+                </Grid>
+              </Grid>
+            </Stack>
+          )}
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setCompareOpen(false)}>Close</Button>
+        </DialogActions>
+      </Dialog>
 
       {/* Preview Dialog */}
       <Dialog open={previewOpen} onClose={() => setPreviewOpen(false)} maxWidth="md" fullWidth>
